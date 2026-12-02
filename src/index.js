@@ -53,7 +53,6 @@ MISSIONS["1.3"] = {
   ]
 };
 MISSIONS['2.1'] = { ...MISSIONS['correos-tienda'], id:'2.1' };
-MISSIONS['3.3'] = { ...MISSIONS['resumen-examen'], id:'3.3' };
 
 MISSIONS["2.2"] = {
   "id": "2.2",
@@ -113,6 +112,76 @@ MISSIONS["2.3"] = {
     "Evalúa únicamente los datos incluidos por el jugador; no des por incluidos los datos del encargo que no repita. Esta regla específica prevalece sobre la descripción general de contexto.",
     "Si contexto es false, indica en comentarios.contexto al menos un dato concreto que falta, por ejemplo la antigüedad de la compra o el acceso al router, según corresponda."
   ]
+};
+
+MISSIONS["3.1"] = {
+  "id": "3.1",
+  "encargo": "Mi equipo debe elegir entre PostgreSQL y MongoDB para el sistema de pedidos de una tienda en línea. Necesito una tabla comparativa con cuatro criterios para la reunión del jueves. Quiero que se pueda leer en menos de un minuto.",
+  "obligatorios": [
+    "objetivo",
+    "formato"
+  ],
+  "criterios": [
+    "objetivo",
+    "formato",
+    "rol",
+    "contexto"
+  ],
+  "definiciones": {
+    "objetivo": "dice qué debe comparar la IA (PostgreSQL y MongoDB) y para qué decisión (elegir para pedidos).",
+    "formato": "pide una tabla, con filas o columnas definidas y un número concreto de criterios.",
+    "rol": "le dice a la IA qué papel tiene, por ejemplo arquitecto de software.",
+    "contexto": "menciona el sistema de pedidos, la tienda en línea o la reunión."
+  }
+};
+MISSIONS["3.2"] = {
+  "id": "3.2",
+  "encargo": "Estas son mis notas de la reunión de hoy, sin orden: Ana dijo que el deploy se atrasa dos días. Luis revisa las pruebas antes del viernes. Falta confirmar el presupuesto de la migración. Hablamos de pasar la base de datos a otro servidor. Carla enviará la lista de pendientes el lunes. Necesito un acta para el equipo.",
+  "obligatorios": [
+    "contexto",
+    "objetivo",
+    "formato"
+  ],
+  "criterios": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "restricciones"
+  ],
+  "definiciones": {
+    "contexto": "incluye la reunión, el proyecto (deploy y migración) y las personas que aparecen en las notas.",
+    "objetivo": "dice qué debe producir: un acta que separe acuerdos, responsables y fechas.",
+    "formato": "pide secciones fijas, por ejemplo \"Acuerdos\", \"Responsables y fechas\" y \"Pendientes\".",
+    "restricciones": "pide no inventar responsables, fechas o acuerdos que no estén en las notas."
+  },
+  "reglas_contexto": "Evalúa el contexto de esta misión: reunión y proyecto (deploy, migración) con las personas de las notas. Restricciones es opcional: su ausencia no impide aprobar."
+};
+MISSIONS["3.3"] = {
+  "id": "3.3",
+  "encargo": "El examen de bases de datos es el viernes. Tengo doce páginas de apuntes sobre normalización, claves primarias y foráneas, y consultas con JOIN. Necesito un resumen para repasar, con cada tema en una sección. Quiero también un ejemplo de cómo debe verse una de las secciones, para usarlo como modelo.",
+  "obligatorios": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo"
+  ],
+  "criterios": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo",
+    "rol",
+    "restricciones"
+  ],
+  "definiciones": {
+    "contexto": "menciona el curso, el examen o los temas (normalización, claves, JOIN).",
+    "objetivo": "dice qué debe producir: un resumen para repasar.",
+    "formato": "pide secciones por tema, con viñetas o pasos dentro de cada una.",
+    "ejemplo": "pide que una sección tenga un ejemplo concreto de cómo debe verse la respuesta.",
+    "rol": "le dice a la IA qué papel tiene, por ejemplo tutor de bases de datos.",
+    "restricciones": "pide no superar cierta longitud o usar solo los temas del encargo."
+  },
+  "reglas_ejemplo": "Ejemplo es obligatorio: el prompt debe incluir o pedir explícitamente un ejemplo concreto o modelo de cómo debe verse una sección. Sin esa instrucción, ejemplo debe ser false, aunque los otros criterios se cumplan. No lo supongas a partir del encargo. Si falta, comentarios.ejemplo debe decir exactamente: Falta un ejemplo de cómo debe verse una sección"
 };
 
 const MAX_BODY_BYTES = 8192;

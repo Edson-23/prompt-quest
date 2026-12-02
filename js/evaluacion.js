@@ -48,7 +48,7 @@ export function createEvaluator(game, {
         const passed = data.criterios[criterion.id];
         // Precisa el comentario de las nuevas misiones, sin alterar el dictamen de Gemini.
         const missing = !passed && criterion.details?.filter(detail => !detail.patterns.some(pattern => pattern.test(normalize(prompt))));
-        const feedback = [data.comentarios[criterion.id], ...(missing || []).map(detail => detail.missing)].join(' ');
+        const feedback = !passed && criterion.fixedFailure ? criterion.no : [data.comentarios[criterion.id], ...(missing || []).map(detail => detail.missing)].join(' ');
         return { ...criterion, passed, feedback };
       });
       const evaluation = { results, passed:mission.required.every(id => data.criterios[id]), feedback:data.retroalimentacion, mode:ui.aiMode, ai:true };

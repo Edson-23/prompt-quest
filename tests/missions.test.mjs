@@ -7,7 +7,7 @@ import { prompts as good } from './helpers/prompts.mjs';
 import { createTestSession } from './helpers/session.mjs';
 const missionCases = CONTENT.es.missions.filter(m => m.available !== false);
 const missionIds = missionCases.map(m => m.id);
-const weak = ['Dame comida.','Ayúdame.','Hola.','Ayúdame.','Hola.','Arregla esto.'];
+const weak = ['Dame comida.','Ayúdame.','Hola.','Ayúdame.','Hola.','Arregla esto.','Ayuda.','Hola.','Ayúdame.'];
 const required = missionCases.map(m => m.required);
 function setup(index = 0, { protocol = 'file:', fetch = () => { throw Error('Sin conexión'); } } = {}) {
   const { run, game } = createTestSession({ protocol, fetch });
@@ -116,8 +116,8 @@ test('Worker usa el encargo de confianza de cada misión y mantiene el contrato 
   }
 });
 
-test('las palabras de detección de 1.2, 1.3, 2.2 y 2.3 reconocen al menos tres expresiones por criterio',()=>{
- for(const index of [1,2,4,5]) {
+test('las palabras de detección de las misiones con catálogo de expresiones reconocen al menos tres expresiones por criterio',()=>{
+ for(const index of [1,2,4,5,6,7,8]) {
   const { run }=setup(index);
   const mission=missionCases[index];
   for(const [id,words] of Object.entries(mission.detectionWords)) {

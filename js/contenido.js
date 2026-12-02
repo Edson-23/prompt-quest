@@ -589,7 +589,315 @@ export const CONTENT = {
       "no": "le dice a la IA qué papel tiene, por ejemplo técnico de soporte de redes."
     }
   }
-}, {id:'3.1',level:3,skill:'Formato',title:'Próximamente',available:false}, {id:'3.2',level:3,skill:'Formato',title:'Próximamente',available:false}, {id:'3.3',level:3,skill:'Formato',title:'Próximamente',available:false}]
+}, {
+  "id": "3.1",
+  "level": 3,
+  "skill": "Formato",
+  "title": "Tabla comparativa",
+  "clientTag": "Cliente",
+  "client": "Líder técnico de un equipo de desarrollo",
+  "brief": "Mi equipo debe elegir entre PostgreSQL y MongoDB para el sistema de pedidos de una tienda en línea. Necesito una tabla comparativa con cuatro criterios para la reunión del jueves. Quiero que se pueda leer en menos de un minuto.",
+  "criterionIds": [
+    "objetivo",
+    "formato",
+    "rol",
+    "contexto"
+  ],
+  "required": [
+    "objetivo",
+    "formato"
+  ],
+  "optional": [
+    "rol",
+    "contexto"
+  ],
+  "definitions": {
+    "objetivo": "dice qué debe comparar la IA (PostgreSQL y MongoDB) y para qué decisión (elegir para pedidos).",
+    "formato": "pide una tabla, con filas o columnas definidas y un número concreto de criterios.",
+    "rol": "le dice a la IA qué papel tiene, por ejemplo arquitecto de software.",
+    "contexto": "menciona el sistema de pedidos, la tienda en línea o la reunión."
+  },
+  "hints": [
+    "¿Qué dos opciones se comparan y para qué decisión?",
+    "¿Qué forma debe tener la respuesta? Piensa en una tabla y en cuántos criterios.",
+    "Pide una tabla con columnas por opción, y filas con los criterios que te interesan."
+  ],
+  "reference": "| Criterio | PostgreSQL | MongoDB |\n|---|---|---|\n| Modelo de datos | Tablas relacionales | Documentos flexibles |\n| Consultas complejas con pedidos y pagos | Fuerte, con uniones entre tablas | Posibles, pero menos naturales |\n| Consistencia en transacciones | Alta, ideal para pagos | Disponible, con más cuidado de diseño |\n| Escalado horizontal | Posible, con más configuración | Nativo, más sencillo de distribuir |\n\nRecomendación para el caso: PostgreSQL, si el sistema necesita transacciones y reportes sólidos.",
+  "detectionWords": {
+    "objetivo": [
+      "compara",
+      "comparar",
+      "elegir",
+      "decidir",
+      "cuál conviene",
+      "para la decisión"
+    ],
+    "formato": [
+      "tabla",
+      "en tabla",
+      "columnas",
+      "filas",
+      "cuatro criterios",
+      "lectura rápida",
+      "minuto"
+    ],
+    "rol": [
+      "actúa como",
+      "eres un",
+      "eres una",
+      "como arquitecto",
+      "como líder técnico"
+    ],
+    "contexto": [
+      "pedidos",
+      "tienda en línea",
+      "reunión",
+      "jueves",
+      "sistema de pedidos"
+    ]
+  },
+  "weakResponse": "Las dos bases de datos pueden servir. Elige una según lo que necesites.",
+  "thanks": "Gracias. Ahora podemos comparar las opciones con los mismos criterios.",
+  "rules": {
+    "objetivo": {
+      "patterns": [],
+      "yes": "Has indicado el resultado que necesita el cliente.",
+      "no": "Dice qué debe comparar la IA (PostgreSQL y MongoDB) y para qué decisión (elegir para pedidos)."
+    },
+    "formato": {
+      "patterns": [],
+      "yes": "Has indicado una forma concreta para la respuesta.",
+      "no": "Pide una tabla, con filas o columnas definidas y un número concreto de criterios."
+    },
+    "rol": {
+      "patterns": [],
+      "yes": "Has indicado el papel que debe asumir la IA.",
+      "no": "Le dice a la IA qué papel tiene, por ejemplo arquitecto de software."
+    },
+    "contexto": {
+      "patterns": [],
+      "yes": "Has indicado los datos del encargo.",
+      "no": "Menciona el sistema de pedidos, la tienda en línea o la reunión."
+    }
+  },
+  "referenceFormat": "table"
+}, {
+  "id": "3.2",
+  "level": 3,
+  "skill": "Formato",
+  "title": "Acta de reunión",
+  "clientTag": "Cliente",
+  "client": "Coordinadora de proyecto",
+  "brief": "Estas son mis notas de la reunión de hoy, sin orden: Ana dijo que el deploy se atrasa dos días. Luis revisa las pruebas antes del viernes. Falta confirmar el presupuesto de la migración. Hablamos de pasar la base de datos a otro servidor. Carla enviará la lista de pendientes el lunes. Necesito un acta para el equipo.",
+  "criterionIds": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "restricciones"
+  ],
+  "required": [
+    "contexto",
+    "objetivo",
+    "formato"
+  ],
+  "optional": [
+    "restricciones"
+  ],
+  "definitions": {
+    "contexto": "incluye la reunión, el proyecto (deploy y migración) y las personas que aparecen en las notas.",
+    "objetivo": "dice qué debe producir: un acta que separe acuerdos, responsables y fechas.",
+    "formato": "pide secciones fijas, por ejemplo \"Acuerdos\", \"Responsables y fechas\" y \"Pendientes\".",
+    "restricciones": "pide no inventar responsables, fechas o acuerdos que no estén en las notas."
+  },
+  "hints": [
+    "¿Qué datos de la reunión necesita la IA? Piensa en el proyecto y en quién dijo qué.",
+    "¿Qué secciones debe tener el acta? Pide las que te sirvan para dar seguimiento.",
+    "Indica que no inventen responsables, fechas ni acuerdos que no estén en tus notas."
+  ],
+  "reference": "Acta de reunión: revisión del proyecto\n\nAcuerdos:\n- El deploy se atrasa dos días.\n- Pendiente de confirmar: presupuesto de la migración de la base de datos.\n\nResponsables y fechas:\n- Luis: revisión de pruebas antes del viernes.\n- Carla: envío de la lista de pendientes el lunes.\n- Ana: informa sobre el atraso del deploy (fecha no indicada en las notas).\n\nPendientes:\n- Confirmar presupuesto de la migración.\n- Definir el servidor de destino de la base de datos.",
+  "detectionWords": {
+    "contexto": [
+      "reunión",
+      "deploy",
+      "migración",
+      "base de datos",
+      "notas",
+      "proyecto",
+      "equipo"
+    ],
+    "objetivo": [
+      "acta",
+      "resumen de la reunión",
+      "qué se acordó",
+      "seguimiento",
+      "redacta",
+      "organiza"
+    ],
+    "formato": [
+      "secciones",
+      "acuerdos",
+      "responsables",
+      "fechas",
+      "pendientes",
+      "con títulos",
+      "por secciones"
+    ],
+    "restricciones": [
+      "no inventes",
+      "no supongas",
+      "solo lo que está en las notas",
+      "sin fechas nuevas"
+    ]
+  },
+  "weakResponse": "Se habló del proyecto. Hay tareas pendientes.",
+  "thanks": "Gracias. El equipo ya puede revisar los acuerdos y darles seguimiento.",
+  "rules": {
+    "contexto": {
+      "patterns": [],
+      "yes": "Has indicado los datos del encargo.",
+      "no": "Incluye la reunión, el proyecto (deploy y migración) y las personas que aparecen en las notas."
+    },
+    "objetivo": {
+      "patterns": [],
+      "yes": "Has indicado el resultado que necesita el cliente.",
+      "no": "Dice qué debe producir: un acta que separe acuerdos, responsables y fechas."
+    },
+    "formato": {
+      "patterns": [],
+      "yes": "Has indicado una forma concreta para la respuesta.",
+      "no": "Pide secciones fijas, por ejemplo \"Acuerdos\", \"Responsables y fechas\" y \"Pendientes\"."
+    },
+    "restricciones": {
+      "patterns": [],
+      "yes": "Has indicado los límites de la respuesta.",
+      "no": "Pide no inventar responsables, fechas o acuerdos que no estén en las notas."
+    }
+  }
+}, {
+  "id": "3.3",
+  "level": 3,
+  "skill": "Formato",
+  "title": "Resumen para examen",
+  "clientTag": "Cliente",
+  "client": "Estudiante universitario de un curso de bases de datos",
+  "brief": "El examen de bases de datos es el viernes. Tengo doce páginas de apuntes sobre normalización, claves primarias y foráneas, y consultas con JOIN. Necesito un resumen para repasar, con cada tema en una sección. Quiero también un ejemplo de cómo debe verse una de las secciones, para usarlo como modelo.",
+  "criterionIds": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo",
+    "rol",
+    "restricciones"
+  ],
+  "required": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo"
+  ],
+  "optional": [
+    "rol",
+    "restricciones"
+  ],
+  "definitions": {
+    "contexto": "menciona el curso, el examen o los temas (normalización, claves, JOIN).",
+    "objetivo": "dice qué debe producir: un resumen para repasar.",
+    "formato": "pide secciones por tema, con viñetas o pasos dentro de cada una.",
+    "ejemplo": "pide que una sección tenga un ejemplo concreto de cómo debe verse la respuesta.",
+    "rol": "le dice a la IA qué papel tiene, por ejemplo tutor de bases de datos.",
+    "restricciones": "pide no superar cierta longitud o usar solo los temas del encargo."
+  },
+  "hints": [
+    "¿Qué temas y para qué examen? Menciona el curso y los contenidos.",
+    "¿Cómo debe organizarse el resumen? Piensa en una sección por tema.",
+    "Pide un ejemplo dentro de una sección, para que la IA muestre el modelo que quieres."
+  ],
+  "reference": "Normalización\n- Objetivo: eliminar datos repetidos y dependencias incorrectas entre tablas.\n- Primera forma normal: cada celda contiene un solo valor.\n- Ejemplo: una tabla de pedidos que repite el nombre y la dirección del cliente en cada fila se separa en dos tablas, clientes y pedidos, relacionadas por una clave.\n\nClaves primarias y foráneas\n- La clave primaria identifica cada fila de una tabla.\n- La clave foránea enlaza una tabla con otra.\n\nConsultas con JOIN\n- Un JOIN combina filas de dos tablas usando una columna en común.",
+  "detectionWords": {
+    "contexto": [
+      "examen",
+      "bases de datos",
+      "normalización",
+      "claves",
+      "JOIN",
+      "apuntes",
+      "curso"
+    ],
+    "objetivo": [
+      "resumen",
+      "resume",
+      "para repasar",
+      "repaso",
+      "estudiar",
+      "sintetiza"
+    ],
+    "formato": [
+      "por secciones",
+      "una sección por tema",
+      "viñetas",
+      "títulos",
+      "cada tema",
+      "en listas"
+    ],
+    "ejemplo": [
+      "ejemplo",
+      "por ejemplo",
+      "muestra un caso",
+      "modelo",
+      "cómo debe verse",
+      "caso práctico"
+    ],
+    "rol": [
+      "actúa como",
+      "eres un",
+      "eres una",
+      "como tutor",
+      "como profesor"
+    ],
+    "restricciones": [
+      "máximo",
+      "no más de",
+      "solo estos temas",
+      "no inventes",
+      "breve"
+    ]
+  },
+  "weakResponse": "Estudia los temas del curso y repasa tus apuntes.",
+  "thanks": "Gracias. Ahora tengo un resumen organizado y un modelo para repasar.",
+  "rules": {
+    "contexto": {
+      "patterns": [],
+      "yes": "Has indicado los datos del encargo.",
+      "no": "Menciona el curso, el examen o los temas (normalización, claves, JOIN)."
+    },
+    "objetivo": {
+      "patterns": [],
+      "yes": "Has indicado el resultado que necesita el cliente.",
+      "no": "Dice qué debe producir: un resumen para repasar."
+    },
+    "formato": {
+      "patterns": [],
+      "yes": "Has indicado una forma concreta para la respuesta.",
+      "no": "Pide secciones por tema, con viñetas o pasos dentro de cada una."
+    },
+    "ejemplo": {
+      "patterns": [],
+      "yes": "Has indicado un modelo para una sección del resumen.",
+      "no": "Falta un ejemplo de cómo debe verse una sección",
+      "fixedFailure": true
+    },
+    "rol": {
+      "patterns": [],
+      "yes": "Has indicado el papel que debe asumir la IA.",
+      "no": "Le dice a la IA qué papel tiene, por ejemplo tutor de bases de datos."
+    },
+    "restricciones": {
+      "patterns": [],
+      "yes": "Has indicado los límites de la respuesta.",
+      "no": "Pide no superar cierta longitud o usar solo los temas del encargo."
+    }
+  }
+}]
   }
 };
 
