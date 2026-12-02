@@ -596,3 +596,158 @@ Consultas con JOIN
 - Rol: "actúa como", "eres un", "eres una", "como tutor", "como profesor".
 - Restricciones: "máximo", "no más de", "solo estos temas", "no inventes", "breve".
 
+
+## Misión 4.1 · ¿Prompt o skill?
+
+Nivel: 4 · Skills.
+
+Cliente: Epson_IA.
+
+Hay tres situaciones. El jugador elige una opción en cada una. Para aprobar, debe acertar las tres.
+
+### Situación A
+
+Necesitas escribir un correo para pedir una reunión a un proveedor, una sola vez.
+
+Opciones: un prompt suelto / una skill / ninguna de las dos.
+
+Respuesta correcta: un prompt suelto.
+
+Al acertar: Es una tarea única. Un prompt basta, y una skill sería demasiado para algo que no se repite.
+
+Al fallar: Esta tarea no se repite ni sigue reglas fijas. Un prompt suelto es suficiente.
+
+### Situación B
+
+Cada lunes debes resumir las ventas de la semana, siempre con las mismas secciones, las mismas cifras y el mismo tono.
+
+Opciones: un prompt suelto / una skill / ninguna de las dos.
+
+Respuesta correcta: una skill.
+
+Al acertar: Se repite cada semana y sigue reglas fijas. Una skill guarda esas reglas para no escribirlas de nuevo.
+
+Al fallar: Se repite y tiene reglas fijas: eso es lo que hace útil a una skill.
+
+### Situación C
+
+Quieres que la IA revise cada cambio de código contra las reglas de estilo de tu equipo, cada vez que alguien prepara un commit.
+
+Opciones: un prompt suelto / una skill / ninguna de las dos.
+
+Respuesta correcta: una skill.
+
+Al acertar: Es repetible y depende de reglas que el equipo ya tiene. Conviene guardarlas una vez.
+
+Al fallar: Esta revisión se repite con las mismas reglas. Una skill la hace consistente en cada commit.
+
+### Pistas (solo después de fallar)
+
+1. ¿La tarea se repite o es única?
+2. ¿Sigue reglas fijas que conviene guardar?
+3. Si se repite y tiene reglas fijas, la respuesta es una skill. Si es única, basta un prompt.
+
+### Respuesta de referencia
+
+```text
+A: prompt suelto. Es una tarea única.
+B: skill. Se repite cada semana con las mismas reglas.
+C: skill. Se repite y depende de reglas del equipo.
+```
+
+## Misión 4.2 · Descripción que se activa bien
+
+Nivel: 4 · Skills.
+
+Cliente: Líder técnico de un equipo de desarrollo.
+
+Estamos creando una skill llamada revisar-commits. Revisa los cambios de código antes de un commit, según las reglas de estilo del equipo. Necesito la descripción de la skill: es el texto que dice a la IA cuándo debe usarla. Debe ser clara, para que no se active cuando no corresponde.
+
+Criterios obligatorios: contexto, objetivo, restricciones.
+
+Criterios opcionales: formato.
+
+- contexto: menciona la revisión de cambios de código, el commit y las reglas de estilo del equipo.
+- objetivo: dice qué hace la skill y cuándo debe usarse (al pedir revisar cambios, preparar un commit o validar un pull request).
+- restricciones: dice cuándo no debe usarse (para escribir código nuevo o corregir errores en producción).
+- formato: la descripción cabe en dos o tres frases.
+
+### Pistas
+
+1. ¿Qué hace la skill? Piensa en la acción principal y en qué reglas usa.
+2. ¿Cuándo debe activarse? Piensa en las frases que usaría una persona al pedir esa tarea.
+3. ¿Cuándo no debe activarse? Escribe al menos un caso en el que no corresponde.
+
+### Respuesta de referencia
+
+```text
+Revisa los cambios de código antes de un commit, según las reglas de estilo del equipo. Úsala cuando el usuario pida revisar cambios, preparar un commit o validar un pull request. No la uses para escribir código nuevo ni para corregir errores en producción.
+```
+
+### Palabras de detección
+
+- contexto: "revisa", "cambios de código", "commit", "reglas de estilo", "equipo", "código".
+- objetivo: "cuando el usuario pida", "úsala cuando", "preparar un commit", "validar un pull request", "revisar cambios".
+- restricciones: "no la uses", "no debe", "no usar", "no para", "excepto", "fuera de".
+- formato: "dos frases", "tres frases", "breve", "corta", "en una frase".
+
+## Misión 4.3 · Tu primera skill completa
+
+Nivel: 4 · Skills.
+
+Cliente: Coordinadora de proyecto que quiere automatizar el acta de reuniones del equipo.
+
+Quiero una skill llamada resumen-reunion. Convierte notas de reunión en un acta con acuerdos, responsables y fechas. Escribe el archivo SKILL.md completo: encabezado con name y description, después los pasos y un ejemplo. Recuerda que la IA no debe inventar fechas ni responsables.
+
+Criterios obligatorios: contexto, objetivo, formato, ejemplo.
+
+Criterios opcionales: restricciones.
+
+- contexto: el archivo menciona reuniones, notas, acuerdos o responsables, y el nombre resumen-reunion.
+- objetivo: la descripción dice qué hace la skill (convertir notas en un acta) y cuándo usarla.
+- formato: el archivo tiene un encabezado con name y description, y las secciones "Pasos" y "Ejemplo".
+- ejemplo: incluye al menos una entrada de notas con su resultado.
+- restricciones: pide no inventar fechas, responsables ni acuerdos.
+
+### Pistas
+
+1. ¿Qué datos debe tener el encabezado del archivo? Piensa en el nombre de la skill y en su descripción.
+2. ¿Qué pasos debe seguir la skill? Escríbelos en orden.
+3. Agrega un ejemplo: una entrada de notas y cómo se convierte en acta.
+
+### Respuesta de referencia
+
+```text
+---
+name: resumen-reunion
+description: Convierte notas de reunión en un acta con acuerdos, responsables y fechas. Úsala cuando el usuario pida un acta o un resumen de una reunión.
+---
+# Pasos
+1. Lee las notas completas antes de escribir.
+2. Separa los acuerdos de los pendientes.
+3. Asigna responsables solo si las notas los nombran.
+4. Incluye una fecha solo si aparece en las notas. Si no, indica que no se mencionó.
+# Ejemplo
+Notas: "Luis revisa las pruebas antes del viernes. Falta confirmar el presupuesto."
+Acta:
+- Acuerdo: revisión de pruebas. Responsable: Luis. Fecha: antes del viernes.
+- Pendiente: confirmar presupuesto. Responsable: no indicado.
+```
+
+### Palabras de detección
+
+- contexto: "reunión", "notas", "acuerdos", "responsables", "resumen-reunion", "acta".
+- objetivo: "convierte", "acta", "cuando el usuario pida", "úsala cuando", "resume", "transforma".
+- formato: "name:", "description:", "# Pasos", "# Ejemplo", "encabezado", "pasos numerados", "secciones".
+- ejemplo: "ejemplo", "notas:", "acta:", "entrada", "resultado", "caso".
+- restricciones: "no inventes", "no inventar", "sin fechas nuevas", "no supongas", "si no aparece", "no indicado".
+
+## Mensajes de Epson_IA al completar prompting
+
+### Felicitación
+
+Lo lograste. Completaste las nueve misiones de prompting: diste claridad a tus instrucciones, diste contexto a cada caso y pediste la forma exacta de cada respuesta. Eso es lo que distingue a alguien que trabaja bien con IA: no espera que la IA adivine lo que necesita, se lo explica bien. Tu portafolio ya tiene nueve trabajos.
+
+### Bienvenida a Skills
+
+Ahora viene lo siguiente. Hasta aquí escribiste prompts para tareas puntuales. Pero cuando una tarea se repite con las mismas reglas, escribir el prompt cada vez es un desperdicio. Ahí entran las skills: instrucciones guardadas que la IA usa cuando las necesita. En este nivel vas a aprender cuándo conviene una skill, cómo describirla para que se active en el momento correcto y cómo escribirla. Tu primera skill quedará en tu portafolio como herramienta.

@@ -4,10 +4,10 @@ import { createGame } from '../js/app.js';
 import { isLevelUnlocked, isMissionUnlocked, isLevelComplete, selectMission } from '../js/misiones.js';
 import { missionNumber } from '../js/contenido.js';
 
-test('el mapa contiene tres niveles de tres misiones con identificadores estables',()=>{
+test('el mapa contiene cuatro niveles de tres misiones con identificadores estables',()=>{
  const game=createGame();
- assert.equal(game.levels.length,3);
- assert.deepEqual(game.levels.flatMap(level=>level.missionIds).map(id=>missionNumber(game.missions.find(m=>m.id===id))),['1.1','1.2','1.3','2.1','2.2','2.3','3.1','3.2','3.3']);
+ assert.equal(game.levels.length,4);
+ assert.deepEqual(game.levels.flatMap(level=>level.missionIds).map(id=>missionNumber(game.missions.find(m=>m.id===id))),['1.1','1.2','1.3','2.1','2.2','2.3','3.1','3.2','3.3','4.1','4.2','4.3']);
  for(const id of ['3.1','3.2','3.3']) {
   const mission=game.missions.find(m=>m.id===id); assert.notEqual(mission.available,false); assert.equal(typeof mission.brief,'string');
  }

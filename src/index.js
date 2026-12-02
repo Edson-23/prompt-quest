@@ -184,6 +184,54 @@ MISSIONS["3.3"] = {
   "reglas_ejemplo": "Ejemplo es obligatorio: el prompt debe incluir o pedir explícitamente un ejemplo concreto o modelo de cómo debe verse una sección. Sin esa instrucción, ejemplo debe ser false, aunque los otros criterios se cumplan. No lo supongas a partir del encargo. Si falta, comentarios.ejemplo debe decir exactamente: Falta un ejemplo de cómo debe verse una sección"
 };
 
+MISSIONS["4.2"] = {
+  "id": "4.2",
+  "encargo": "Estamos creando una skill llamada revisar-commits. Revisa los cambios de código antes de un commit, según las reglas de estilo del equipo. Necesito la descripción de la skill: es el texto que dice a la IA cuándo debe usarla. Debe ser clara, para que no se active cuando no corresponde.",
+  "obligatorios": [
+    "contexto",
+    "objetivo",
+    "restricciones"
+  ],
+  "criterios": [
+    "contexto",
+    "objetivo",
+    "restricciones",
+    "formato"
+  ],
+  "definiciones": {
+    "contexto": "menciona la revisión de cambios de código, el commit y las reglas de estilo del equipo.",
+    "objetivo": "dice qué hace la skill y cuándo debe usarse (al pedir revisar cambios, preparar un commit o validar un pull request).",
+    "restricciones": "dice cuándo no debe usarse (para escribir código nuevo o corregir errores en producción).",
+    "formato": "la descripción cabe en dos o tres frases."
+  },
+  "reglas_skill": "El jugador escribe la descripción, no un prompt que pida crearla. Debe decir qué revisa, cuándo usarla y cuándo no; formato es opcional."
+};
+MISSIONS["4.3"] = {
+  "id": "4.3",
+  "encargo": "Quiero una skill llamada resumen-reunion. Convierte notas de reunión en un acta con acuerdos, responsables y fechas. Escribe el archivo SKILL.md completo: encabezado con name y description, después los pasos y un ejemplo. Recuerda que la IA no debe inventar fechas ni responsables.",
+  "obligatorios": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo"
+  ],
+  "criterios": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo",
+    "restricciones"
+  ],
+  "definiciones": {
+    "contexto": "el archivo menciona reuniones, notas, acuerdos o responsables, y el nombre resumen-reunion.",
+    "objetivo": "la descripción dice qué hace la skill (convertir notas en un acta) y cuándo usarla.",
+    "formato": "el archivo tiene un encabezado con name y description, y las secciones \"Pasos\" y \"Ejemplo\".",
+    "ejemplo": "incluye al menos una entrada de notas con su resultado.",
+    "restricciones": "pide no inventar fechas, responsables ni acuerdos."
+  },
+  "reglas_archivo": "El jugador debe escribir el archivo completo. Formato exige un bloque inicial --- con name y description no vacíos, sección Pasos con lista numerada y sección Ejemplo. Ejemplo exige una entrada de notas y un resultado, no solo mencionar la palabra ejemplo. Contexto debe incluir el nombre resumen-reunion. Al faltar una parte, comentarios debe identificar si falta el encabezado, los pasos o el ejemplo. Restricciones es opcional."
+};
+
 const MAX_BODY_BYTES = 8192;
 const GEMINI_TIMEOUT_MS = 7000;
 

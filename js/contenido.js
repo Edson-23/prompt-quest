@@ -2,6 +2,7 @@
 export const CONTENT = {
   es: {
     ui: {
+      decisionMode:'Evaluación de decisiones', decisionChoose:'Elige una opción en cada situación.', decisionInstructions:'Elige una opción en cada situación. Debes acertar las tres para continuar.', decisionPromptLabel:'Tus decisiones', skillDescriptionLabel:'Escribe la descripción de la skill', skillFileLabel:'Escribe el archivo SKILL.md completo', toolLabel:'Herramienta', yourTool:'Tu herramienta aprobada', decisionWorkLabel:'Tus decisiones aprobadas', milestoneTitle:'Epson_IA', skillsCompleted:'✓ Completaste el nivel Skills. Tus herramientas están en el portafolio.',
       mapTitle:'Mapa de niveles', mapIntro:'Completa las misiones en orden para desbloquear el siguiente nivel.', mapBack:'Volver', mapLevel:'Nivel {level} · {title}', mapProgress:'{count} / 3 completadas', mapLocked:'Bloqueado', mapAvailable:'Disponible', mapCompleted:'Completada', mapSoon:'Contenido por preparar.', mapPrevious:'Completa la misión anterior.', mapPreviousLevel:'Completa el nivel anterior.', levelCompleted:'✓ Nivel {level} · {skill} completado. El siguiente nivel está disponible en el mapa.', missionCompleted:'✓ Misión {number} completada.',
       taskTerminal:'Terminal', desktopComplete:'Encargo completado. Puedes continuar tu trabajo en la agencia.',
       terminalTitle:'terminal', evaluatingLine:'$ evaluando…', terminalTo:'$ para: {client}', terminalBrief:'$ encargo: {brief}',
@@ -47,8 +48,10 @@ export const CONTENT = {
     levels:[
       {id:1,title:'Claridad',missionIds:['menu-semanal','1.2','1.3']},
       {id:2,title:'Contexto',missionIds:['2.1','2.2','2.3']},
-      {id:3,title:'Formato',missionIds:['3.1','3.2','3.3']}
+      {id:3,title:'Formato',missionIds:['3.1','3.2','3.3']},
+      {id:4,title:'Skills',missionIds:['4.1','4.2','4.3']}
     ],
+    milestones:{"congratulations": "Lo lograste. Completaste las nueve misiones de prompting: diste claridad a tus instrucciones, diste contexto a cada caso y pediste la forma exacta de cada respuesta. Eso es lo que distingue a alguien que trabaja bien con IA: no espera que la IA adivine lo que necesita, se lo explica bien. Tu portafolio ya tiene nueve trabajos.", "skillsWelcome": "Ahora viene lo siguiente. Hasta aquí escribiste prompts para tareas puntuales. Pero cuando una tarea se repite con las mismas reglas, escribir el prompt cada vez es un desperdicio. Ahí entran las skills: instrucciones guardadas que la IA usa cuando las necesita. En este nivel vas a aprender cuándo conviene una skill, cómo describirla para que se active en el momento correcto y cómo escribirla. Tu primera skill quedará en tu portafolio como herramienta."},
     welcome:['Bienvenido al equipo. Aquí resolvemos encargos de clientes que necesitan una respuesta útil.', 'Tu trabajo: escribir instrucciones claras para que la IA ayude a cada cliente.', 'Primero, una prueba sencilla. Si la pasas, te presento al siguiente cliente.'],
     criteria: [
       { id:'rol', label:'Rol', patterns:[/\bactua como\b/, /\beres (?:un|una)\b/, /\basume (?:el )?(?:rol|papel)\b/, /\bcomportate como\b/, /\bcomo (?:chef|cocinero|cocinera|nutricionista)\b/], yes:'Has indicado qué papel debe asumir la IA.', no:'Dale una especialidad: «Actúa como chef». Un rol orienta el tipo de respuesta.' },
@@ -897,6 +900,364 @@ export const CONTENT = {
       "no": "Pide no superar cierta longitud o usar solo los temas del encargo."
     }
   }
+}, {
+  "id": "4.1",
+  "level": 4,
+  "skill": "Skills",
+  "title": "¿Prompt o skill?",
+  "type": "decision",
+  "client": "Epson_IA",
+  "clientTag": "Mentora",
+  "brief": "Hay tres situaciones. El jugador elige una opción en cada una. Para aprobar, debe acertar las tres.",
+  "required": [
+    "A",
+    "B",
+    "C"
+  ],
+  "criterionIds": [],
+  "optional": [],
+  "situations": [
+    {
+      "id": "A",
+      "label": "Situación A",
+      "text": "Necesitas escribir un correo para pedir una reunión a un proveedor, una sola vez.",
+      "options": [
+        {
+          "id": "prompt",
+          "label": "un prompt suelto"
+        },
+        {
+          "id": "skill",
+          "label": "una skill"
+        },
+        {
+          "id": "none",
+          "label": "ninguna de las dos"
+        }
+      ],
+      "correct": "prompt",
+      "yes": "Es una tarea única. Un prompt basta, y una skill sería demasiado para algo que no se repite.",
+      "no": "Esta tarea no se repite ni sigue reglas fijas. Un prompt suelto es suficiente."
+    },
+    {
+      "id": "B",
+      "label": "Situación B",
+      "text": "Cada lunes debes resumir las ventas de la semana, siempre con las mismas secciones, las mismas cifras y el mismo tono.",
+      "options": [
+        {
+          "id": "prompt",
+          "label": "un prompt suelto"
+        },
+        {
+          "id": "skill",
+          "label": "una skill"
+        },
+        {
+          "id": "none",
+          "label": "ninguna de las dos"
+        }
+      ],
+      "correct": "skill",
+      "yes": "Se repite cada semana y sigue reglas fijas. Una skill guarda esas reglas para no escribirlas de nuevo.",
+      "no": "Se repite y tiene reglas fijas: eso es lo que hace útil a una skill."
+    },
+    {
+      "id": "C",
+      "label": "Situación C",
+      "text": "Quieres que la IA revise cada cambio de código contra las reglas de estilo de tu equipo, cada vez que alguien prepara un commit.",
+      "options": [
+        {
+          "id": "prompt",
+          "label": "un prompt suelto"
+        },
+        {
+          "id": "skill",
+          "label": "una skill"
+        },
+        {
+          "id": "none",
+          "label": "ninguna de las dos"
+        }
+      ],
+      "correct": "skill",
+      "yes": "Es repetible y depende de reglas que el equipo ya tiene. Conviene guardarlas una vez.",
+      "no": "Esta revisión se repite con las mismas reglas. Una skill la hace consistente en cada commit."
+    }
+  ],
+  "hints": [
+    "¿La tarea se repite o es única?",
+    "¿Sigue reglas fijas que conviene guardar?",
+    "Si se repite y tiene reglas fijas, la respuesta es una skill. Si es única, basta un prompt."
+  ],
+  "reference": "A: prompt suelto. Es una tarea única.\nB: skill. Se repite cada semana con las mismas reglas.\nC: skill. Se repite y depende de reglas del equipo.",
+  "weakResponse": "Revisa las explicaciones de las situaciones antes de volver a intentar.",
+  "thanks": "Ya distingues cuándo basta un prompt y cuándo conviene guardar reglas.",
+  "portfolioKind": "tool"
+}, {
+  "id": "4.2",
+  "level": 4,
+  "skill": "Skills",
+  "title": "Descripción que se activa bien",
+  "type": "text",
+  "client": "Líder técnico de un equipo de desarrollo",
+  "clientTag": "Cliente",
+  "brief": "Estamos creando una skill llamada revisar-commits. Revisa los cambios de código antes de un commit, según las reglas de estilo del equipo. Necesito la descripción de la skill: es el texto que dice a la IA cuándo debe usarla. Debe ser clara, para que no se active cuando no corresponde.",
+  "criterionIds": [
+    "contexto",
+    "objetivo",
+    "restricciones",
+    "formato"
+  ],
+  "required": [
+    "contexto",
+    "objetivo",
+    "restricciones"
+  ],
+  "optional": [
+    "formato"
+  ],
+  "definitions": {
+    "contexto": "menciona la revisión de cambios de código, el commit y las reglas de estilo del equipo.",
+    "objetivo": "dice qué hace la skill y cuándo debe usarse (al pedir revisar cambios, preparar un commit o validar un pull request).",
+    "restricciones": "dice cuándo no debe usarse (para escribir código nuevo o corregir errores en producción).",
+    "formato": "la descripción cabe en dos o tres frases."
+  },
+  "hints": [
+    "¿Qué hace la skill? Piensa en la acción principal y en qué reglas usa.",
+    "¿Cuándo debe activarse? Piensa en las frases que usaría una persona al pedir esa tarea.",
+    "¿Cuándo no debe activarse? Escribe al menos un caso en el que no corresponde."
+  ],
+  "reference": "Revisa los cambios de código antes de un commit, según las reglas de estilo del equipo. Úsala cuando el usuario pida revisar cambios, preparar un commit o validar un pull request. No la uses para escribir código nuevo ni para corregir errores en producción.",
+  "detectionWords": {
+    "contexto": [
+      "revisa",
+      "cambios de código",
+      "commit",
+      "reglas de estilo",
+      "equipo",
+      "código"
+    ],
+    "objetivo": [
+      "cuando el usuario pida",
+      "úsala cuando",
+      "preparar un commit",
+      "validar un pull request",
+      "revisar cambios"
+    ],
+    "restricciones": [
+      "no la uses",
+      "no debe",
+      "no usar",
+      "no para",
+      "excepto",
+      "fuera de"
+    ],
+    "formato": [
+      "dos frases",
+      "tres frases",
+      "breve",
+      "corta",
+      "en una frase"
+    ]
+  },
+  "weakResponse": "Faltan instrucciones para que la herramienta resuelva la tarea de forma consistente.",
+  "thanks": "Gracias. La herramienta ya conserva las instrucciones para el equipo.",
+  "portfolioKind": "tool",
+  "artifact": "description",
+  "rules": {
+    "contexto": {
+      "patterns": [],
+      "yes": "Has indicado la tarea y sus datos.",
+      "no": "Menciona la revisión de cambios de código, el commit y las reglas de estilo del equipo."
+    },
+    "objetivo": {
+      "patterns": [],
+      "yes": "Has indicado qué hace la skill y cuándo usarla.",
+      "no": "Dice qué hace la skill y cuándo debe usarse (al pedir revisar cambios, preparar un commit o validar un pull request)."
+    },
+    "restricciones": {
+      "patterns": [],
+      "yes": "Has indicado cuándo no corresponde o qué no debe inventar.",
+      "no": "Dice cuándo no debe usarse (para escribir código nuevo o corregir errores en producción)."
+    },
+    "formato": {
+      "patterns": [],
+      "yes": "Has indicado la estructura que necesita la herramienta.",
+      "no": "La descripción cabe en dos o tres frases.",
+      "sentenceRange": [
+        2,
+        3
+      ]
+    }
+  }
+}, {
+  "id": "4.3",
+  "level": 4,
+  "skill": "Skills",
+  "title": "Tu primera skill completa",
+  "type": "text",
+  "client": "Coordinadora de proyecto que quiere automatizar el acta de reuniones del equipo",
+  "clientTag": "Cliente",
+  "brief": "Quiero una skill llamada resumen-reunion. Convierte notas de reunión en un acta con acuerdos, responsables y fechas. Escribe el archivo SKILL.md completo: encabezado con name y description, después los pasos y un ejemplo. Recuerda que la IA no debe inventar fechas ni responsables.",
+  "criterionIds": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo",
+    "restricciones"
+  ],
+  "required": [
+    "contexto",
+    "objetivo",
+    "formato",
+    "ejemplo"
+  ],
+  "optional": [
+    "restricciones"
+  ],
+  "definitions": {
+    "contexto": "el archivo menciona reuniones, notas, acuerdos o responsables, y el nombre resumen-reunion.",
+    "objetivo": "la descripción dice qué hace la skill (convertir notas en un acta) y cuándo usarla.",
+    "formato": "el archivo tiene un encabezado con name y description, y las secciones \"Pasos\" y \"Ejemplo\".",
+    "ejemplo": "incluye al menos una entrada de notas con su resultado.",
+    "restricciones": "pide no inventar fechas, responsables ni acuerdos."
+  },
+  "hints": [
+    "¿Qué datos debe tener el encabezado del archivo? Piensa en el nombre de la skill y en su descripción.",
+    "¿Qué pasos debe seguir la skill? Escríbelos en orden.",
+    "Agrega un ejemplo: una entrada de notas y cómo se convierte en acta."
+  ],
+  "reference": "---\nname: resumen-reunion\ndescription: Convierte notas de reunión en un acta con acuerdos, responsables y fechas. Úsala cuando el usuario pida un acta o un resumen de una reunión.\n---\n# Pasos\n1. Lee las notas completas antes de escribir.\n2. Separa los acuerdos de los pendientes.\n3. Asigna responsables solo si las notas los nombran.\n4. Incluye una fecha solo si aparece en las notas. Si no, indica que no se mencionó.\n# Ejemplo\nNotas: \"Luis revisa las pruebas antes del viernes. Falta confirmar el presupuesto.\"\nActa:\n- Acuerdo: revisión de pruebas. Responsable: Luis. Fecha: antes del viernes.\n- Pendiente: confirmar presupuesto. Responsable: no indicado.",
+  "detectionWords": {
+    "contexto": [
+      "reunión",
+      "notas",
+      "acuerdos",
+      "responsables",
+      "resumen-reunion",
+      "acta"
+    ],
+    "objetivo": [
+      "convierte",
+      "acta",
+      "cuando el usuario pida",
+      "úsala cuando",
+      "resume",
+      "transforma"
+    ],
+    "formato": [
+      "name:",
+      "description:",
+      "# Pasos",
+      "# Ejemplo",
+      "encabezado",
+      "pasos numerados",
+      "secciones"
+    ],
+    "ejemplo": [
+      "ejemplo",
+      "notas:",
+      "acta:",
+      "entrada",
+      "resultado",
+      "caso"
+    ],
+    "restricciones": [
+      "no inventes",
+      "no inventar",
+      "sin fechas nuevas",
+      "no supongas",
+      "si no aparece",
+      "no indicado"
+    ]
+  },
+  "weakResponse": "Faltan instrucciones para que la herramienta resuelva la tarea de forma consistente.",
+  "thanks": "Gracias. La herramienta ya conserva las instrucciones para el equipo.",
+  "portfolioKind": "tool",
+  "artifact": "file",
+  "rules": {
+    "contexto": {
+      "patterns": [],
+      "yes": "Has indicado la tarea y sus datos.",
+      "no": "El archivo menciona reuniones, notas, acuerdos o responsables, y el nombre resumen-reunion.",
+      "details": [
+        {
+          "patterns": [
+            "\\bresumen-reunion\\b"
+          ],
+          "missing": "Falta el nombre resumen-reunion."
+        },
+        {
+          "patterns": [
+            "\\b(?:reunion|notas|acuerdos|responsables|acta)\\b"
+          ],
+          "missing": "Falta mencionar las notas de reunión o el acta."
+        }
+      ]
+    },
+    "objetivo": {
+      "patterns": [],
+      "yes": "Has indicado qué hace la skill y cuándo usarla.",
+      "no": "La descripción dice qué hace la skill (convertir notas en un acta) y cuándo usarla."
+    },
+    "formato": {
+      "patterns": [],
+      "yes": "Has indicado la estructura que necesita la herramienta.",
+      "no": "El archivo tiene un encabezado con name y description, y las secciones \"Pasos\" y \"Ejemplo\".",
+      "details": [
+        {
+          "part": "header",
+          "patterns": [
+            "(?=[\\s\\S]*(?:^|\\n)name:[ \\t]*\\S)(?=[\\s\\S]*(?:^|\\n)description:[ \\t]*\\S)"
+          ],
+          "missing": "Falta el encabezado delimitado por --- con name y description."
+        },
+        {
+          "part": "steps",
+          "patterns": [
+            "^\\s*\\d+[.)][ \\t]+\\S"
+          ],
+          "flags": "m",
+          "missing": "Faltan los pasos numerados en la sección Pasos."
+        },
+        {
+          "part": "example",
+          "patterns": [
+            "\\S"
+          ],
+          "missing": "Falta la sección Ejemplo con contenido."
+        }
+      ]
+    },
+    "ejemplo": {
+      "patterns": [],
+      "yes": "Has indicado una entrada y su resultado.",
+      "no": "Incluye al menos una entrada de notas con su resultado.",
+      "details": [
+        {
+          "part": "example",
+          "patterns": [
+            "^(?:notas|entrada)[ \\t]*:[ \\t]*\\S"
+          ],
+          "flags": "im",
+          "missing": "Falta una entrada de notas en el ejemplo."
+        },
+        {
+          "part": "example",
+          "patterns": [
+            "^(?:acta|resultado)[ \\t]*:[\\s\\S]*\\S"
+          ],
+          "flags": "im",
+          "missing": "Falta el resultado del ejemplo."
+        }
+      ]
+    },
+    "restricciones": {
+      "patterns": [],
+      "yes": "Has indicado cuándo no corresponde o qué no debe inventar.",
+      "no": "Pide no inventar fechas, responsables ni acuerdos."
+    }
+  }
 }]
   }
 };
@@ -909,6 +1270,7 @@ export const ADDITIONAL_CRITERIA = {
 };
 export const missionNumber = mission => mission.id === 'menu-semanal' ? '1.1' : mission.id;
 export function getMissionCriteria(mission, language = 'es') {
+  if (mission.type === 'decision') return mission.situations.map(s => ({id:s.id,label:s.label,patterns:[],yes:s.yes,no:s.no}));
   const base = CONTENT[language].criteria;
   const ids = mission.criterionIds || base.map(criterion => criterion.id);
   return ids.map(id => ({ ...(base.find(criterion => criterion.id === id) || ADDITIONAL_CRITERIA[id]), ...mission.rules?.[id] }));
@@ -919,13 +1281,13 @@ for (const mission of CONTENT.es.missions) {
     mission.rules[id].patterns = words.map(word => {
       const normalized = word.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
       const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return new RegExp('\\b' + escaped + (/\w$/.test(normalized) ? '\\b' : '(?=\\s|$)'));
+      return new RegExp((mission.level === 4 && !/^\w/.test(normalized) ? '' : '\\b') + escaped + (/\w$/.test(normalized) ? '\\b' : '(?=\\s|$)'));
     });
   }
 }
 
 for (const mission of CONTENT.es.missions) {
   for (const rule of Object.values(mission.rules || {})) {
-    for (const detail of rule.details || []) detail.patterns = detail.patterns.map(pattern => new RegExp(pattern));
+    for (const detail of rule.details || []) detail.patterns = detail.patterns.map(pattern => new RegExp(pattern,detail.flags));
   }
 }

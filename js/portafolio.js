@@ -1,3 +1,4 @@
+import { isPromptingComplete } from './progreso.js';
 import { createReferenceTable } from './respuestas.js';
 import { CONTENT } from './contenido.js';
 
@@ -42,7 +43,7 @@ export function createPortfolioController(game, { document, onReturn }) {
     $('portfolio-items').replaceChildren(...items);
   }
   function showPortfolio(graduation = false) {
-    if (graduation && state.completed.size !== missions.length) return;
+    if (graduation && !isPromptingComplete(game)) return;
 
     $('level-map-screen').hidden = true;
     renderPortfolio(graduation);

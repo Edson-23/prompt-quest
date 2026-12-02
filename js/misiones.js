@@ -1,3 +1,4 @@
+import { isPromptingComplete } from './progreso.js';
 import { createReferenceTable } from './respuestas.js';
 import { CONTENT, format, getMissionCriteria, missionNumber } from './contenido.js';
 import { evaluatePrompt as evaluateRules, createEvaluator } from './evaluacion.js';
@@ -456,16 +457,16 @@ export function createMissionController(game, {
       $('completion').hidden = !evaluation.passed;
       if (evaluation.passed) state.completed.add(mission.id);
       recordWork(prompt, evaluation);
-      $('view-graduation').hidden = !evaluation.passed || state.completed.size !== missions.length;
+      $('view-graduation').hidden = !evaluation.passed || mission.id !== '3.3' || !isPromptingComplete(game);
       $('completion-text').textContent = state.completed.size === missions.length ? format(ui.allCompleted, { total:missions.length }) : isLevelComplete(game,mission.level) ? format(ui.levelCompleted, mission) : mission.id === 'menu-semanal' ? mission.completion : format(ui.missionCompleted, {number:missionNumber(mission)});
       $('client-reaction-name').textContent = mission.client;
       $('client-reaction').textContent = mission.thanks;
       const next = missions[state.missionIndex + 1];
       $('next-client-preview').textContent = isMissionUnlocked(game,next) ? format(ui.nextClient, { client:next.client }) : '';
-      $('next-mission').hidden = !evaluation.passed || state.completed.size === missions.length || (!isMissionUnlocked(game,next) && !isLevelComplete(game,mission.level));
+      $('next-mission').hidden = !evaluation.passed || mission.id === '3.3' && isPromptingComplete(game) || state.completed.size === missions.length || (!isMissionUnlocked(game,next) && !isLevelComplete(game,mission.level));
       renderProgress();
       presentResult(count);
-      if (evaluation.passed && state.completed.size === missions.length) onGraduation();
+      if (evaluation.passed && mission.id === '3.3' && isPromptingComplete(game)) onGraduation();
     });
   }
   return { renderCriteria, updateEditor, renderProgress, usesLaptopMissionFlow, laptopWindows, renderLaptopWindows, setLaptopMissionScreen, activateLaptopWindow, closeLaptopWindow, boundedWindowPosition, positionLaptopWindow, usesMobileClientFlow, missionEntryScreen, openClientMail, openNotification, setMissionScreen, revealConversation, prepareConversation, renderHistory, updateHintButtons, requestHint, presentResult, renderMission, advanceMission, bindEvents };
