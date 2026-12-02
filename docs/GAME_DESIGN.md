@@ -1,6 +1,6 @@
 # Prompt Quest: documento de diseño (MVP)
 
-Este archivo define el diseño y la mecánica. [CONTENT.md](CONTENT.md) transcribe el contenido de las nueve misiones desde el código y [VISUAL.md](VISUAL.md) reúne personaje, pantallas, animaciones y flujos. Estado de referencia de esta consolidación: `5def030`; no cambia el comportamiento del juego.
+Este archivo define el diseño y la mecánica. [CONTENT.md](CONTENT.md) transcribe el contenido de las doce misiones desde el código y [VISUAL.md](VISUAL.md) reúne personaje, pantallas, animaciones y flujos. Estado de referencia de esta consolidación: `5def030`; no cambia el comportamiento del juego.
 
 ## 1. Resumen
 
@@ -203,3 +203,13 @@ Una barra representa la reputación mediante misiones completadas. El portafolio
 - [README.md](../README.md): descripción, arranque y enlaces de lectura.
 
 Las especificaciones y revisiones anteriores se conservan en el historial de Git de `5def030`, no como fuentes activas paralelas. Las pruebas que antes leían los documentos de nivel comparan ahora [CONTENT.md](CONTENT.md) con los módulos reales. Los textos ejecutados permanecen en `CONTENT.es`; el servidor sigue usando su catálogo de confianza. Esta reorganización no modifica código del juego, evaluación ni configuración de publicación.
+
+## Extensión vigente: nivel 4 · Skills
+
+Los niveles 1 a 3 conservan sus nueve misiones. Al aprobar 3.3 se muestran, en orden, felicitación de Epson_IA, graduación con nueve trabajos, bienvenida a Skills y mapa. El nivel 4 queda disponible después de esa secuencia. La graduación no se repite al aprobar 4.x ni al repetir 3.3. Esta extensión prevalece sobre cualquier referencia anterior a la graduación como fin de todo el juego.
+
+4.1 («¿Prompt o skill?») es una decisión local: aprobar exige acertar las tres situaciones. No usa criterios de texto, Gemini, caché ni cuota del servidor. Cada situación explica el acierto o el fallo; las pistas solo están disponibles después de fallar. 4.2 se desbloquea al aprobar 4.1, y 4.3 después de 4.2.
+
+4.2 y 4.3 usan el mismo evaluador con sus criterios propios; los opcionales no bloquean la aprobación. En 4.3, las reglas comprueban el archivo entregado: encabezado delimitado con `name` y `description`, pasos numerados, y ejemplo de entrada y resultado. La retroalimentación distingue las partes faltantes. Sus detalles, palabras de detección y referencias están en [CONTENT.md](CONTENT.md).
+
+El servidor solo amplía su catálogo de confianza con 4.2 y 4.3. El proveedor Gemini, la petición, los límites y el respaldo conservan su funcionamiento. Las herramientas aprobadas y su contenido completo se añaden al portafolio; no se ejecutan ni reutilizan automáticamente. Todo el progreso sigue en memoria.

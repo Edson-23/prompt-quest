@@ -22,6 +22,11 @@
   <div class="chat-message guide-message"><p class="speaker">Epson_IA</p><p id="welcome-message" aria-live="polite" aria-atomic="true"></p></div>
   <div class="story-footer welcome-actions"><button type="button" id="welcome-back" data-copy="back"></button><button type="button" id="welcome-next" class="primary"></button></div>
 </section>
+<section id="skills-message-screen" class="story-screen" aria-labelledby="skills-message-title" hidden>
+  <h2 id="skills-message-title" tabindex="-1" data-copy="milestoneTitle"></h2>
+  <button type="button" id="skills-message-bubble" class="chat-message guide-message milestone-bubble"><span class="speaker" data-copy="milestoneTitle"></span><span id="skills-message-text"></span></button>
+  <div class="story-footer"><button type="button" id="skills-message-next" class="primary story-action" data-copy="continue"></button></div>
+</section>
 <section id="portfolio-screen" class="story-screen portfolio-screen" aria-labelledby="portfolio-title" hidden>
   <p class="agency-label" data-copy="agencyLabel"></p>
   <h2 id="portfolio-title" tabindex="-1"></h2>
@@ -79,10 +84,11 @@
       <p id="terminal-to" class="terminal-context"></p><p id="terminal-brief" class="terminal-context"></p>
       <details id="terminal-history" class="terminal-history" hidden><summary data-copy="historyTitle"></summary><div id="history-items"></div></details>
       <form id="prompt-form" novalidate>
-        <label for="prompt" data-copy="promptLabel"></label>
-        <div class="terminal-input"><span class="prompt-prefix" aria-hidden="true">&gt; <span class="terminal-cursor"></span></span><textarea id="prompt" name="prompt" rows="6" maxlength="1500" aria-required="true" aria-describedby="privacy-note editor-help input-error" spellcheck="true"></textarea></div>
+        <div id="decision-editor" hidden></div>
+        <label id="prompt-label" for="prompt" data-copy="promptLabel"></label>
+        <div id="prompt-entry" class="terminal-input"><span class="prompt-prefix" aria-hidden="true">&gt; <span class="terminal-cursor"></span></span><textarea id="prompt" name="prompt" rows="6" maxlength="1500" aria-required="true" aria-describedby="privacy-note editor-help input-error" spellcheck="true"></textarea></div>
         <p id="input-error" class="error small" role="alert" hidden></p>
-        <div class="editor-bottom"><span id="criteria-count" class="muted"></span><span id="character-count" class="muted"></span></div>
+        <div id="editor-bottom" class="editor-bottom"><span id="criteria-count" class="muted"></span><span id="character-count" class="muted"></span></div>
         <p id="evaluating-line" class="terminal-context" role="status" hidden data-copy="evaluatingLine"></p>
         <p id="privacy-note" class="privacy-note" data-copy="privacyShort"></p>
       </form>

@@ -1,3 +1,4 @@
+import { createDecisionEditor } from './decision.js';
 import { isPromptingComplete } from './progreso.js';
 import { createReferenceTable } from './respuestas.js';
 import { CONTENT, format, getMissionCriteria, missionNumber } from './contenido.js';
@@ -5,6 +6,7 @@ import { evaluatePrompt as evaluateRules, createEvaluator } from './evaluacion.j
 import { recordWork as saveWork } from './portafolio.js';
 
 export function isLevelUnlocked(game, levelId) {
+  if (levelId === 4 && !game.state.skillsIntroSeen) return false;
   return game.levels.filter(level => level.id < levelId).every(level => level.missionIds.every(id => game.state.completed.has(id)));
 }
 export function isMissionUnlocked(game, mission) {
@@ -38,6 +40,13 @@ export function createMissionController(game, {
   const evaluatePrompt = prompt => evaluateRules(prompt, game.mission, game.criteria);
   const evaluateWithFallback = evaluate;
   const recordWork = (prompt, evaluation) => saveWork(game, prompt, evaluation);
+  const decision = createDecisionEditor(game, {document, onChange:() => {
+    state.revision += 1; $('input-error').hidden = true;
+  }});
+  function focusEditor() {
+    if (game.mission.type === 'decision') decision.focus();
+    else $('prompt').focus({preventScroll:true});
+  }
   function renderCriteria(results = null) {
     const { mission, criteria } = game;
     $('criteria').replaceChildren(...criteria.map((criterion, index) => {
@@ -55,7 +64,7 @@ export function createMissionController(game, {
       requirement.className = 'requirement';
       requirement.textContent = mission.required.includes(criterion.id) ? ui.required : ui.optional;
       const feedback = document.createElement('p');
-      feedback.hidden = !!result?.passed;
+      feedback.hidden = !!result?.passed && mission.type !== 'decision';
       feedback.textContent = result ? (result.feedback || (result.passed ? criterion.yes : criterion.no)) : ui.pending;
       body.append(label, requirement, feedback);
       item.append(symbol, body);
@@ -103,7 +112,8 @@ export function createMissionController(game, {
     renderHistory(results);
     if (!focus || !document.body.classList.contains('in-game')) return;
     const target = desktop.active === 'terminal' ? (results ? 'terminal-scroll' : 'prompt') : desktop.active === 'mail' ? (desktop.mailScreen === 'chat' ? 'client-name' : 'new-mail') : desktop.notification ? 'mail-notification' : 'desktop-continue';
-    $(target).focus({ preventScroll:true });
+    if (target === 'prompt') focusEditor();
+    else $(target).focus({ preventScroll:true });
   }
   function setLaptopMissionScreen(screen, focus) {
     const { mission } = game;
@@ -190,7 +200,7 @@ export function createMissionController(game, {
     else if (screen === 'mail') $('new-mail').focus({ preventScroll:true });
     else if (screen === 'chat') $('client-name').focus({ preventScroll:true });
     else if (results) $('terminal-scroll').focus({ preventScroll:true });
-    else $('prompt').focus({ preventScroll:true });
+    else focusEditor();
   }
   function revealConversation() {
     if (state.chatTimer) clearTimeout(state.chatTimer);
@@ -224,12 +234,12 @@ export function createMissionController(game, {
     const { mission } = game;
     for (const id of ['hint-button','result-hint']) {
       $(id).textContent = state.hints >= mission.hints.length ? ui.hintsDone : ui.hint;
-      $(id).disabled = state.hints >= mission.hints.length;
+      $(id).disabled = state.hints >= mission.hints.length || mission.type === 'decision' && !state.decisionFailed;
     }
   }
   function requestHint(target) {
     const { mission } = game;
-    if (state.hints >= mission.hints.length) return;
+    if (state.hints >= mission.hints.length || mission.type === 'decision' && !state.decisionFailed) return;
     const message = document.createElement('div');
     message.className = 'chat-message guide-message';
     const speaker = document.createElement('p');
@@ -250,7 +260,7 @@ export function createMissionController(game, {
     attempts.push({ prompt:$('prompt').value, count, total:game.criteria.length });
     state.history.set(mission.id, attempts);
     $('submitted-prompt').textContent = '> ' + $('prompt').value;
-    $('sheet-score').textContent = format(ui.score, { count, total:game.criteria.length });
+    $('sheet-score').textContent = format(mission.type === 'decision' ? ui.decisionScore : ui.score, { count, total:game.criteria.length });
     $('result-announcement').textContent = format(ui.resultReady, { count, total:game.criteria.length });
     setMissionScreen('results');
     $('terminal-scroll').scrollTop = 0;
@@ -288,6 +298,19 @@ export function createMissionController(game, {
     $('terminal-to').textContent = format(ui.terminalTo, mission);
     $('terminal-brief').textContent = format(ui.terminalBrief, mission);
     $('terminal-mission').textContent = format(ui.missionLabel, values);
+    state.decisionFailed = false;
+    const isDecision = mission.type === 'decision';
+    $('decision-editor').hidden = !isDecision;
+    for (const id of ['prompt-label','prompt-entry','editor-bottom','privacy-note']) $(id).hidden = isDecision;
+    $('prompt').disabled = isDecision;
+    $('prompt-label').textContent = mission.artifact === 'file' ? ui.skillFileLabel : mission.artifact === 'description' ? ui.skillDescriptionLabel : ui.promptLabel;
+    if (isDecision) decision.render();
+    else $('decision-editor').replaceChildren();
+    $('response-text').className = mission.artifact === 'file' ? 'skill-file' : '';
+    if (mission.artifact === 'file') {
+      $('response-text').setAttribute('tabindex','0'); $('response-text').setAttribute('role','region');
+      $('response-text').setAttribute('aria-label',ui.skillFileLabel);
+    } else for (const attr of ['tabindex','role','aria-label']) $('response-text').removeAttribute(attr);
     $('prompt').value = '';
     $('prompt').removeAttribute('aria-invalid');
     $('input-error').hidden = true;
@@ -299,7 +322,7 @@ export function createMissionController(game, {
     $('terminal-scroll').scrollTop = 0;
     updateHintButtons();
     $('result-summary').textContent = ui.waiting;
-    $('evaluation-mode').textContent = ['http:', 'https:'].includes(location.protocol) ? ui.pendingMode : ui.simulationTag;
+    $('evaluation-mode').textContent = isDecision ? ui.decisionMode : ['http:', 'https:'].includes(location.protocol) ? ui.pendingMode : ui.simulationTag;
     $('evaluation-notice').textContent = ui.limitations;
     for (const id of ['response','completion','guide-feedback','next-mission','view-graduation']) $(id).hidden = true;
     $('required-chips').replaceChildren(...mission.required.map(id => {
@@ -314,7 +337,7 @@ export function createMissionController(game, {
   }
 
   function advanceMission() {
-    if (state.completed.size === missions.length) { onGraduation(); return; }
+    if (state.completed.size === missions.length) { onLevelComplete?.(); return; }
     if (game.levels && isLevelComplete(game,game.mission.level) && onLevelComplete) { onLevelComplete(); return; }
     if (!selectMission(game, state.missionIndex + 1)) return;
     renderMission();
@@ -395,7 +418,7 @@ export function createMissionController(game, {
 
     $('next-mission').addEventListener('click', advanceMission);
     $('desktop-continue').addEventListener('click', () => {
-      if (state.completed.size === missions.length) onGraduation();
+      if (state.completed.size === missions.length) onLevelComplete?.();
       else advanceMission();
     });
 
@@ -410,14 +433,19 @@ export function createMissionController(game, {
       const { mission } = game;
       event.preventDefault();
       if (state.busy) return;
-      const prompt = $('prompt').value;
-      if (!prompt.trim() || prompt.length > 1500) {
+      const isDecision = mission.type === 'decision';
+      if (isDecision && !decision.complete()) {
+        $('input-error').textContent = ui.decisionChoose; $('input-error').hidden = false; decision.focus(); return;
+      }
+      const prompt = isDecision ? decision.answers() : $('prompt').value;
+      if (!isDecision && (!prompt.trim() || prompt.length > 1500)) {
         $('input-error').textContent = prompt.length > 1500 ? ui.tooLong : ui.empty;
         $('input-error').hidden = false;
         $('prompt').setAttribute('aria-invalid','true');
         $('prompt').focus();
         return;
       }
+      if (isDecision) $('prompt').value = decision.text();
       setMissionScreen('terminal', false);
       state.busy = true;
       $('evaluating-line').hidden = false;
@@ -437,18 +465,21 @@ export function createMissionController(game, {
       }
       // No aplicar una respuesta que llegó después de que el jugador editara el texto.
       if (state.revision !== revision) return;
+      state.decisionFailed = isDecision && !evaluation.passed;
+      updateHintButtons();
       $('evaluation-mode').textContent = evaluation.mode;
-      $('evaluation-notice').textContent = evaluation.ai ? ui.aiLimitations : ui.limitations;
+      $('evaluation-notice').textContent = isDecision ? ui.decisionNotice : evaluation.ai ? ui.aiLimitations : ui.limitations;
       renderCriteria(evaluation.results);
       const firstMissing = evaluation.results.find(result => mission.required.includes(result.id) && !result.passed);
-      $('guide-feedback').hidden = !firstMissing;
-      $('guide-feedback-text').textContent = firstMissing ? ui.mentorTips[firstMissing.id] : '';
+      $('guide-feedback').hidden = !firstMissing || isDecision;
+      $('guide-feedback-text').textContent = firstMissing ? (ui.mentorTips[firstMissing.id] || '') : '';
       const count = evaluation.results.filter(result => result.passed).length;
       const missing = evaluation.results.filter(result => mission.required.includes(result.id) && !result.passed).map(result => result.label).join(', ');
       $('result-summary').textContent = format(evaluation.passed ? ui.success : ui.retry, { count, missing, requiredCount:mission.required.length, total:game.criteria.length }) + (evaluation.feedback ? ' ' + evaluation.feedback : '');
-      $('response').hidden = false;
-      $('response-title').textContent = evaluation.passed ? ui.referenceTitle : ui.weakTitle;
-      $('response-note').textContent = evaluation.passed ? ui.referenceNote : ui.weakNote;
+      if (isDecision) $('result-summary').textContent = evaluation.passed ? ui.decisionSuccess : ui.decisionRetry;
+      $('response').hidden = isDecision && !evaluation.passed;
+      $('response-title').textContent = isDecision ? ui.decisionReferenceTitle : evaluation.passed ? ui.referenceTitle : ui.weakTitle;
+      $('response-note').textContent = isDecision ? ui.decisionReferenceNote : evaluation.passed ? ui.referenceNote : ui.weakNote;
       $('response-text').textContent = evaluation.passed ? mission.reference : mission.weakResponse;
       const tabular = evaluation.passed && mission.referenceFormat === 'table';
       $('response-text').hidden = tabular;
@@ -456,17 +487,17 @@ export function createMissionController(game, {
       $('response-table').replaceChildren(...(tabular ? [createReferenceTable(document, mission.reference, mission.title)] : []));
       $('completion').hidden = !evaluation.passed;
       if (evaluation.passed) state.completed.add(mission.id);
-      recordWork(prompt, evaluation);
-      $('view-graduation').hidden = !evaluation.passed || mission.id !== '3.3' || !isPromptingComplete(game);
-      $('completion-text').textContent = state.completed.size === missions.length ? format(ui.allCompleted, { total:missions.length }) : isLevelComplete(game,mission.level) ? format(ui.levelCompleted, mission) : mission.id === 'menu-semanal' ? mission.completion : format(ui.missionCompleted, {number:missionNumber(mission)});
+      recordWork(isDecision ? decision.text() : prompt, evaluation);
+      $('view-graduation').hidden = !evaluation.passed || mission.id !== '3.3' || !isPromptingComplete(game) || state.graduationSeen;
+      $('completion-text').textContent = state.completed.size === missions.length ? ui.skillsCompleted : isLevelComplete(game,mission.level) ? format(ui.levelCompleted, mission) : mission.id === 'menu-semanal' ? mission.completion : format(ui.missionCompleted, {number:missionNumber(mission)});
       $('client-reaction-name').textContent = mission.client;
       $('client-reaction').textContent = mission.thanks;
       const next = missions[state.missionIndex + 1];
       $('next-client-preview').textContent = isMissionUnlocked(game,next) ? format(ui.nextClient, { client:next.client }) : '';
-      $('next-mission').hidden = !evaluation.passed || mission.id === '3.3' && isPromptingComplete(game) || state.completed.size === missions.length || (!isMissionUnlocked(game,next) && !isLevelComplete(game,mission.level));
+      $('next-mission').hidden = !evaluation.passed || mission.id === '3.3' && !state.skillsIntroSeen && isPromptingComplete(game) || state.completed.size === missions.length || (!isMissionUnlocked(game,next) && !isLevelComplete(game,mission.level));
       renderProgress();
       presentResult(count);
-      if (evaluation.passed && mission.id === '3.3' && isPromptingComplete(game)) onGraduation();
+      if (evaluation.passed && mission.id === '3.3' && isPromptingComplete(game) && !state.graduationSeen) onGraduation();
     });
   }
   return { renderCriteria, updateEditor, renderProgress, usesLaptopMissionFlow, laptopWindows, renderLaptopWindows, setLaptopMissionScreen, activateLaptopWindow, closeLaptopWindow, boundedWindowPosition, positionLaptopWindow, usesMobileClientFlow, missionEntryScreen, openClientMail, openNotification, setMissionScreen, revealConversation, prepareConversation, renderHistory, updateHintButtons, requestHint, presentResult, renderMission, advanceMission, bindEvents };

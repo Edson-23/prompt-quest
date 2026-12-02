@@ -114,11 +114,11 @@ El mapa se abre desde «Mi portafolio → Mapa de niveles» y al continuar despu
 
 «Mi portafolio» permite revisar los trabajos aprobados sin salir de la sesión. Cada pieza es un desplegable con título y puntuación, cliente, prompt aprobado y referencia fija. Se pueden revisar las nueve piezas; los intentos fallidos no sustituyen trabajos aprobados ni crean duplicados.
 
-Al aprobar la novena misión se abre automáticamente «Tu primer día, completado», con las nueve piezas y el mensaje de Epson_IA:
+Al aprobar la novena misión aparece primero la felicitación de Epson_IA (texto en [CONTENT.md](CONTENT.md)). Un toque en la burbuja o en «Continuar» abre «Tu primer día, completado», con las nueve piezas y el mensaje de graduación:
 
 > Nueve misiones completadas. Ya sabes dar instrucciones con intención. Bienvenido al equipo.
 
-No aparece antes de completar las nueve. «Volver a los encargos» recupera el último resultado; desde él se puede reabrir la graduación. El progreso, los borradores, el historial y el portafolio viven solo en memoria y se pierden al recargar.
+No aparece antes de completar las nueve y se muestra una sola vez por sesión. Su botón «Continuar» abre la bienvenida a Skills de Epson_IA (texto en [CONTENT.md](CONTENT.md)); otro toque abre el mapa con el nivel 4 disponible. Aprobar misiones de Skills no repite la graduación. El progreso, los borradores, el historial y el portafolio viven solo en memoria y se pierden al recargar.
 
 ## Comprobaciones de presentación
 
@@ -129,3 +129,11 @@ Tamaños de referencia: 390 × 844 y 1366 × 768; las especificaciones también 
 Se fusionan los detalles vigentes de ONBOARDING.txt, MISION_FLUJO.txt y LAPTOP_FLUJO.txt existentes en `5def030`. Sus registros de implementación y las revisiones antiguas siguen disponibles en el historial de Git, en vez de mantenerse como fuentes paralelas. No se trasladan como requisitos nuevos sus órdenes de implementación ya terminadas, sonidos opcionales sin implementar, animaciones solo propuestas ni diseños anteriores de columnas y hoja inferior.
 
 Fuentes ejecutables: [index.html](../index.html), [historia.js](../js/historia.js), [misiones.js](../js/misiones.js), [mapa.js](../js/mapa.js), [portafolio.js](../js/portafolio.js), [respuestas.js](../js/respuestas.js) y [styles/](../styles/).
+
+## Nivel 4 · Skills
+
+La terminal conserva el mismo marco, navegación, colores y acciones en celular y laptop. En 4.1, el editor de texto se sustituye por tres grupos de opciones nativas, uno por situación. Seleccionar una opción no ejecuta la evaluación: se usa «ejecutar». Cada resultado muestra la explicación al acertar o fallar. Las pistas se habilitan después de un fallo; la referencia se desbloquea al acertar las tres. Esta misión no llama al servidor.
+
+4.2 usa el editor existente para escribir la descripción. 4.3 lo usa para el archivo SKILL.md completo. Los archivos de referencia y del portafolio tienen scroll interno horizontal y vertical, con foco de teclado; no ensanchan la página. Las nuevas piezas se identifican como «Herramienta» y conservan todo el contenido aprobado, sin ejecutarlo ni aplicarlo a otras misiones.
+
+Los dos mensajes de transición reutilizan las burbujas de Epson_IA y el estilo de bienvenida. Son botones accesibles mediante toque, clic, Enter o espacio, con «Continuar» como alternativa. Al cambiar de pantalla, el foco pasa a su encabezado. Sus textos se mantienen únicamente en [CONTENT.md](CONTENT.md).

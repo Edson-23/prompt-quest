@@ -12,6 +12,7 @@ export function evaluateDecision(answers, mission) {
 
 function detailInput(prompt, part) {
   if (!part) return normalize(prompt);
+  if (part === 'description') return detailInput(prompt,'header').match(/^description:[ \t]*(.+)$/im)?.[1] || '';
   if (part === 'header') return prompt.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/)?.[1] || '';
   const title = part === 'steps' ? 'pasos' : 'ejemplo';
   return prompt.match(new RegExp('^#{1,6}[ \\t]+'+title+'(?:[ \\t]+numerados)?[ \\t]*\\r?\\n([\\s\\S]*?)(?=^#{1,6}[ \\t]|$(?![\\s\\S]))','im'))?.[1] || '';

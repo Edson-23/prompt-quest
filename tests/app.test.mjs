@@ -32,9 +32,22 @@ for (const desktop of [false,true]) test(`módulos conectados: bienvenida, nueve
     assert.equal($('response-text').textContent,CONTENT.es.missions[index].reference);
     assert.equal(dom.document.body.dataset.missionScreen,'results');
     if(index<8) { assert.equal($('graduation-message').hidden,true); await click('open-portfolio'); }
-    else { assert.equal($('portfolio-screen').hidden,false); assert.equal($('graduation-message').hidden,false); assert.equal($('portfolio-title').textContent,CONTENT.es.ui.graduationTitle); }
+    else {
+      assert.equal($('skills-message-screen').hidden,false);
+      assert.equal($('skills-message-text').textContent,CONTENT.es.milestones.congratulations);
+      assert.equal($('portfolio-screen').hidden,true);
+      await click('skills-message-bubble');
+      assert.equal($('portfolio-screen').hidden,false); assert.equal($('graduation-message').hidden,false); assert.equal($('portfolio-title').textContent,CONTENT.es.ui.graduationTitle); }
     assert.equal($('portfolio-items').children.length,index+1);
     await click('return-game'); assert.equal(dom.document.body.dataset.missionScreen,'results');
+    if(index===8) {
+      assert.equal($('skills-message-screen').hidden,false);
+      assert.equal($('skills-message-text').textContent,CONTENT.es.milestones.skillsWelcome);
+      assert.equal(app.game.state.skillsIntroSeen,false);
+      await click('skills-message-next');
+      assert.equal($('level-map-screen').hidden,false);
+      assert.equal(app.game.state.skillsIntroSeen,true);
+    }
     if (index<8) {
       await click('next-mission');
       if (index===2 || index===5) {
@@ -43,10 +56,11 @@ for (const desktop of [false,true]) test(`módulos conectados: bienvenida, nueve
       }
     }
   }
-  assert.equal($('view-graduation').hidden,false);
-  assert.equal($('next-mission').hidden,true);
-  await click('view-graduation');
-  assert.equal($('graduation-message').hidden,false);
+  assert.equal(app.game.state.graduationSeen,true);
+  assert.equal($('next-mission').hidden,false);
+  app.portafolio.showPortfolio(true);
+  await click('open-portfolio');
+  assert.equal($('graduation-message').hidden,true);
   assert.equal($('portfolio-items').children.length,9);
   await click('return-game'); await click('open-portfolio'); await click('open-map');
   assert.equal($('level-map-screen').hidden,false);

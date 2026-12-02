@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { CONTENT, getMissionCriteria } from '../js/contenido.js';
 import { evaluatePrompt, createEvaluator } from '../js/evaluacion.js';
 import { createGame } from '../js/app.js';
+import worker from '../src/index.js';
 const skills = CONTENT.es.missions.filter(m=>m.level===4);
 
 test('4.1: las 27 combinaciones solo aprueban con las tres decisiones correctas',()=>{
@@ -26,7 +27,7 @@ test('4.1 nunca llama al servidor ni consume límite o caché',async()=>{
 });
 
 for(const mission of skills.slice(1)) test(`${mission.id}: datos coinciden con CONTENT y la referencia es un trabajo válido`,async()=>{
- const doc=await readFile(new URL('../docs/CONTENT.md',import.meta.url),'utf8');
+ const doc=(await readFile(new URL('../docs/CONTENT.md',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
  for(const text of [mission.brief,mission.reference,...mission.hints,...Object.values(mission.definitions),...Object.values(mission.detectionWords).flat()]) assert.ok(doc.includes(text),text);
  assert.equal(evaluatePrompt('Hola.',mission).passed,false);
  assert.equal(evaluatePrompt(mission.reference,mission).passed,true);
@@ -49,4 +50,19 @@ test('4.3 exige un archivo real y señala encabezado, pasos o ejemplo faltantes'
   assert.match(result.results.find(c=>c.id===id).feedback,new RegExp(missing));
  }
  assert.equal(evaluatePrompt('Pide name: description: # Pasos # Ejemplo notas: acta: resumen-reunion convierte úsala cuando',mission).passed,false);
+});
+
+test('4.3: la descripción del encabezado debe decir qué hace y cuándo se usa',()=>{
+ const mission=skills[2];
+ for(const description of ['description: Mi skill.','description: Convierte notas en un acta.']) {
+  const text=mission.reference.replace(/^description:.*$/m,description), result=evaluatePrompt(text,mission);
+  assert.equal(result.passed,false);
+  assert.match(result.results.find(c=>c.id==='objetivo').feedback,/description/);
+ }
+});
+
+test('el servidor no autoriza 4.1 como misión de Gemini',async t=>{
+ let calls=0; t.mock.method(globalThis,'fetch',async()=>{calls++;throw Error('No debe llamar');});
+ const response=await worker.fetch(new Request('https://quest.example/api/evaluar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'A: prompt. B: skill. C: skill.',mision:{id:'4.1'}})}),{});
+ assert.equal(response.status,400); assert.equal(calls,0);
 });

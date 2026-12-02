@@ -27,3 +27,6 @@ body:not(.in-game) > header,body:not(.in-game) > main.shell,body:not(.in-game) >
 .map-mission[aria-disabled="true"] .map-status { color:var(--hint); }
 .map-mission[aria-current="step"] { border-color:var(--title); }
 .map-reason { margin-top:.25rem; font-size:.75rem; color:var(--muted); }
+
+.milestone-bubble { display:block; width:100%; text-align:left; font:inherit; line-height:1.6; white-space:normal; }
+.milestone-bubble > span { display:block; }

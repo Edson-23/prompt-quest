@@ -1,6 +1,6 @@
 # Prompt Quest
 
-Juego web en español para aprender prompting con nueve misiones de Claridad, Contexto y Formato.
+Juego web en español para aprender prompting con doce misiones de Claridad, Contexto, Formato y Skills.
 
 [Jugar Prompt Quest](https://prompt-quest.edson-rivera.workers.dev/)
 
@@ -28,7 +28,7 @@ El progreso vive solo en memoria y se pierde al recargar; no hay cuentas.
 ## Qué archivo leer
 
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md): diseño, mecánica, criterios y arquitectura.
-- [docs/CONTENT.md](docs/CONTENT.md): contenido de las nueve misiones.
+- [docs/CONTENT.md](docs/CONTENT.md): contenido de las doce misiones y mensajes de Epson_IA.
 - [docs/VISUAL.md](docs/VISUAL.md): personaje, animaciones, pantallas y flujos.
 - [docs/QA.md](docs/QA.md): prueba rápida, regresión y comprobaciones de publicación.
 

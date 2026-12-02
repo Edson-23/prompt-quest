@@ -1,6 +1,6 @@
 # Contenido de Prompt Quest
 
-Estado de referencia: `5def030`. Transcripción verificada del objeto `CONTENT.es` y de `getMissionCriteria` en [contenido.js](../js/contenido.js). La estructura de la comparación se comprobó con [respuestas.js](../js/respuestas.js): no añade contenido, convierte la cabecera y las cuatro filas de la referencia fija en una tabla y conserva su recomendación.
+Niveles 1 a 3: referencia `5def030`. Nivel 4 y mensajes: incorporados desde MISIONES_NIVEL_4.txt. Transcripción verificada del objeto `CONTENT.es` y de `getMissionCriteria` en [contenido.js](../js/contenido.js). La estructura de la comparación se comprobó con [respuestas.js](../js/respuestas.js): no añade contenido, convierte la cabecera y las cuatro filas de la referencia fija en una tabla y conserva su recomendación.
 
 Consultar [GAME_DESIGN.md](GAME_DESIGN.md) para mecánica y evaluación, y [VISUAL.md](VISUAL.md) para pantallas y presentación. El juego sigue leyendo sus módulos; esta documentación no es una entrada de ejecución.
 

@@ -233,3 +233,17 @@ Los tiempos, animaciones y comportamiento de ventanas se mantienen en [VISUAL.md
    La detección por reglas puede dar falsos positivos o no reconocer un prompt válido; no comprende todo el significado ni juzga la calidad creativa. Gemini también puede equivocarse. Distingue una diferencia del evaluador de un fallo de navegación y registra ambos. La explicación de la calificación permanece en [GAME_DESIGN.md](GAME_DESIGN.md), y las expresiones concretas de cada misión en [CONTENT.md](CONTENT.md).
 
    Al finalizar, recarga una sesión de prueba y confirma que vuelve la portada y se pierde el progreso, sin almacenamiento persistente.
+
+18. **Skills y transición después de 3.3**
+
+    Comprueba que el nivel 4 esté bloqueado antes de completar Formato. Al aprobar 3.3: felicitación de Epson_IA → toque → graduación con nueve piezas → «Continuar» → bienvenida a Skills → toque → mapa con 4.1 disponible. No deben abrirse 4.2 ni 4.3 antes de aprobar su misión anterior. Repetir 3.3 o aprobar 4.x no vuelve a mostrar la graduación. La presentación se describe en [VISUAL.md](VISUAL.md).
+
+19. **4.1: decisiones sin IA**
+
+    Ejecuta sin elegir todas las opciones: debe pedir completar cada situación. Elige «ninguna de las dos» / «un prompt suelto» / «ninguna de las dos»: no aprueba y muestra las explicaciones de fallo; ahora puedes pedir pistas. Reintenta con «un prompt suelto» / «una skill» / «una skill»: aprueba y explica cada acierto. Cambiar una opción no ejecuta. En la pestaña de red no debe aparecer ninguna petición a `/api/evaluar`, tampoco al aprobar.
+
+20. **4.2 y 4.3: entregas, respaldo y herramientas**
+
+    En cada misión prueba texto vacío, «Hola.» y la respuesta de referencia de [CONTENT.md](CONTENT.md), tanto con Gemini como con la función desconectada. El texto vacío no se envía; el flojo no aprueba; el completo cumple los obligatorios. En 4.3, quita por separado el encabezado, los pasos, la sección Ejemplo, sus notas y su resultado: cada comentario debe nombrar la parte faltante. El texto que solo pide crear el archivo no debe aprobar en modo simulado.
+
+    Revisa en 390 × 844 y 1366 × 768. El archivo completo y las pistas se leen mediante scroll interno sin ensanchar la página. El portafolio conserva las nueve piezas de prompting y tres herramientas, con sus decisiones, descripción y archivo aprobados completos. No aparece otra graduación. Un indicador de respaldo no demuestra una evaluación real: registra aparte el resultado y el HTTP de las comprobaciones de Gemini.

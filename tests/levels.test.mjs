@@ -65,3 +65,17 @@ test('Formato se desbloquea después de Contexto; 3.2 y 3.3 requieren su misión
  assert.equal(isLevelComplete(game,3),false);
  game.state.completed.add('3.3'); assert.equal(isLevelComplete(game,3),true); assert.equal(game.state.completed.size,9);
 });
+
+test('Skills requiere las tres misiones de Formato y su bienvenida; 4.2 y 4.3 siguen en orden',()=>{
+ const game=createGame();
+ for(const mission of game.missions.slice(0,8)) game.state.completed.add(mission.id);
+ assert.equal(isLevelUnlocked(game,4),false); assert.equal(selectMission(game,9),false);
+ game.state.completed.add('3.3'); assert.equal(isLevelUnlocked(game,4),false);
+ game.state.skillsIntroSeen=true;
+ assert.equal(isLevelUnlocked(game,4),true); assert.equal(selectMission(game,9),true);
+ assert.equal(selectMission(game,10),false); assert.equal(selectMission(game,11),false);
+ game.state.completed.add('4.1'); assert.equal(selectMission(game,10),true);
+ assert.equal(selectMission(game,11),false);
+ game.state.completed.add('4.2'); assert.equal(selectMission(game,11),true);
+ game.state.completed.add('4.3'); assert.equal(isLevelComplete(game,4),true);
+});

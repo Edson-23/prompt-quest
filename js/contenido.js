@@ -2,7 +2,7 @@
 export const CONTENT = {
   es: {
     ui: {
-      decisionMode:'Evaluación de decisiones', decisionChoose:'Elige una opción en cada situación.', decisionInstructions:'Elige una opción en cada situación. Debes acertar las tres para continuar.', decisionPromptLabel:'Tus decisiones', skillDescriptionLabel:'Escribe la descripción de la skill', skillFileLabel:'Escribe el archivo SKILL.md completo', toolLabel:'Herramienta', yourTool:'Tu herramienta aprobada', decisionWorkLabel:'Tus decisiones aprobadas', milestoneTitle:'Epson_IA', skillsCompleted:'✓ Completaste el nivel Skills. Tus herramientas están en el portafolio.',
+      decisionSuccess:'✓ Acertaste las tres situaciones. Has distinguido cuándo basta un prompt y cuándo conviene una skill.', decisionRetry:'Todavía hay situaciones por corregir. Lee las explicaciones y vuelve a intentar.', decisionScore:'{count} / {total} situaciones', decisionNotice:'Esta misión compara tus decisiones con las respuestas de las tres situaciones. No envía solicitudes a la IA.', decisionReferenceTitle:'Guía de decisiones desbloqueada', decisionReferenceNote:'Compara las tres situaciones con sus explicaciones.', decisionMode:'Evaluación de decisiones', decisionChoose:'Elige una opción en cada situación.', decisionInstructions:'Elige una opción en cada situación. Debes acertar las tres para continuar.', decisionPromptLabel:'Tus decisiones', skillDescriptionLabel:'Escribe la descripción de la skill', skillFileLabel:'Escribe el archivo SKILL.md completo', toolLabel:'Herramienta', yourTool:'Tu herramienta aprobada', decisionWorkLabel:'Tus decisiones aprobadas', milestoneTitle:'Epson_IA', skillsCompleted:'✓ Completaste el nivel Skills. Tus herramientas están en el portafolio.',
       mapTitle:'Mapa de niveles', mapIntro:'Completa las misiones en orden para desbloquear el siguiente nivel.', mapBack:'Volver', mapLevel:'Nivel {level} · {title}', mapProgress:'{count} / 3 completadas', mapLocked:'Bloqueado', mapAvailable:'Disponible', mapCompleted:'Completada', mapSoon:'Contenido por preparar.', mapPrevious:'Completa la misión anterior.', mapPreviousLevel:'Completa el nivel anterior.', levelCompleted:'✓ Nivel {level} · {skill} completado. El siguiente nivel está disponible en el mapa.', missionCompleted:'✓ Misión {number} completada.',
       taskTerminal:'Terminal', desktopComplete:'Encargo completado. Puedes continuar tu trabajo en la agencia.',
       terminalTitle:'terminal', evaluatingLine:'$ evaluando…', terminalTo:'$ para: {client}', terminalBrief:'$ encargo: {brief}',
@@ -1198,7 +1198,25 @@ export const CONTENT = {
     "objetivo": {
       "patterns": [],
       "yes": "Has indicado qué hace la skill y cuándo usarla.",
-      "no": "La descripción dice qué hace la skill (convertir notas en un acta) y cuándo usarla."
+      "no": "La descripción dice qué hace la skill (convertir notas en un acta) y cuándo usarla.",
+      "details": [
+        {
+          "part": "description",
+          "patterns": [
+            "\\b(?:convierte|convertir|resume|resumir|transforma|transformar)\\b[\\s\\S]*\\b(?:acta|resumen)\\b"
+          ],
+          "flags": "i",
+          "missing": "Falta decir en description que convierte las notas en un acta."
+        },
+        {
+          "part": "description",
+          "patterns": [
+            "\\b(?:cuando|cuándo|úsala|usala|utiliza|usar|al pedir|al solicitar)\\b"
+          ],
+          "flags": "i",
+          "missing": "Falta indicar en description cuándo debe usarse la skill."
+        }
+      ]
     },
     "formato": {
       "patterns": [],
