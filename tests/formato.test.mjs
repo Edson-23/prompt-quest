@@ -48,3 +48,30 @@ test('3.3 no se aprueba sin ejemplo; el aviso es exactamente el solicitado',asyn
  assert.equal(ai.ai,true); assert.equal(ai.passed,false);
  assert.equal(ai.results.find(c=>c.id==='ejemplo').feedback,'Falta un ejemplo de cómo debe verse una sección');
 });
+
+
+test('la tabla tiene encabezados, cuatro filas y una región accesible para el scroll',async()=>{
+ const { createReferenceTable }=await import('../js/respuestas.js');
+ const { createDocument }=await import('./helpers/dom.mjs');
+ const {document}=createDocument(), mission=CONTENT.es.missions[6];
+ const content=createReferenceTable(document,mission.reference,mission.title);
+ const [region,note]=content.children;
+ assert.equal(region.getAttribute('tabindex'),'0'); assert.equal(region.getAttribute('role'),'region');
+ assert.equal(region.getAttribute('aria-label'),mission.title);
+ const [caption,head,body]=region.children[0].children;
+ assert.equal(caption.textContent,mission.title);
+ assert.deepEqual(head.children[0].children.map(c=>c.textContent),['Criterio','PostgreSQL','MongoDB']);
+ assert.ok(head.children[0].children.every(c=>c.tagName==='TH'&&c.getAttribute('scope')==='col'));
+ assert.equal(body.children.length,4);
+ assert.ok(body.children.every(row=>row.children.length===3&&row.children[0].getAttribute('scope')==='row'));
+ assert.ok(note.textContent.startsWith('Recomendación para el caso: PostgreSQL'));
+});
+
+test('no se puede mostrar graduación antes de completar las nueve misiones',async()=>{
+ const {startApp}=await import('../js/app.js'); const {createDocument}=await import('./helpers/dom.mjs');
+ const dom=createDocument(), app=startApp({...dom,fetch:async()=>new Response('',{status:503})});
+ for(const mission of app.game.missions.slice(0,8)) app.game.state.completed.add(mission.id);
+ app.portafolio.showPortfolio(true);
+ assert.equal(dom.nodes.get('portfolio-screen').hidden,true);
+ assert.equal(dom.nodes.get('graduation-message').hidden,true);
+});

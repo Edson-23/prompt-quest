@@ -52,3 +52,16 @@ test('2.2 y 2.3 se desbloquean en orden; Formato requiere las tres misiones de C
  assert.equal(isMissionUnlocked(game,game.missions[7]),false);
  assert.equal(isMissionUnlocked(game,game.missions[8]),false);
 });
+
+
+test('Formato se desbloquea después de Contexto; 3.2 y 3.3 requieren su misión anterior',()=>{
+ const game=createGame();
+ for(const id of ['menu-semanal','1.2','1.3','2.1','2.2']) game.state.completed.add(id);
+ assert.equal(selectMission(game,6),false);
+ game.state.completed.add('2.3'); assert.equal(selectMission(game,6),true);
+ assert.equal(selectMission(game,7),false); assert.equal(selectMission(game,8),false);
+ game.state.completed.add('3.1'); assert.equal(selectMission(game,7),true); assert.equal(selectMission(game,8),false);
+ game.state.completed.add('3.2'); assert.equal(selectMission(game,8),true);
+ assert.equal(isLevelComplete(game,3),false);
+ game.state.completed.add('3.3'); assert.equal(isLevelComplete(game,3),true); assert.equal(game.state.completed.size,9);
+});

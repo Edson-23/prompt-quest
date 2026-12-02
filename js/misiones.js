@@ -1,3 +1,4 @@
+import { createReferenceTable } from './respuestas.js';
 import { CONTENT, format, getMissionCriteria, missionNumber } from './contenido.js';
 import { evaluatePrompt as evaluateRules, createEvaluator } from './evaluacion.js';
 import { recordWork as saveWork } from './portafolio.js';
@@ -312,6 +313,7 @@ export function createMissionController(game, {
   }
 
   function advanceMission() {
+    if (state.completed.size === missions.length) { onGraduation(); return; }
     if (game.levels && isLevelComplete(game,game.mission.level) && onLevelComplete) { onLevelComplete(); return; }
     if (!selectMission(game, state.missionIndex + 1)) return;
     renderMission();
@@ -447,6 +449,10 @@ export function createMissionController(game, {
       $('response-title').textContent = evaluation.passed ? ui.referenceTitle : ui.weakTitle;
       $('response-note').textContent = evaluation.passed ? ui.referenceNote : ui.weakNote;
       $('response-text').textContent = evaluation.passed ? mission.reference : mission.weakResponse;
+      const tabular = evaluation.passed && mission.referenceFormat === 'table';
+      $('response-text').hidden = tabular;
+      $('response-table').hidden = !tabular;
+      $('response-table').replaceChildren(...(tabular ? [createReferenceTable(document, mission.reference, mission.title)] : []));
       $('completion').hidden = !evaluation.passed;
       if (evaluation.passed) state.completed.add(mission.id);
       recordWork(prompt, evaluation);
@@ -456,9 +462,10 @@ export function createMissionController(game, {
       $('client-reaction').textContent = mission.thanks;
       const next = missions[state.missionIndex + 1];
       $('next-client-preview').textContent = isMissionUnlocked(game,next) ? format(ui.nextClient, { client:next.client }) : '';
-      $('next-mission').hidden = !evaluation.passed || (!isMissionUnlocked(game,next) && !isLevelComplete(game,mission.level));
+      $('next-mission').hidden = !evaluation.passed || state.completed.size === missions.length || (!isMissionUnlocked(game,next) && !isLevelComplete(game,mission.level));
       renderProgress();
       presentResult(count);
+      if (evaluation.passed && state.completed.size === missions.length) onGraduation();
     });
   }
   return { renderCriteria, updateEditor, renderProgress, usesLaptopMissionFlow, laptopWindows, renderLaptopWindows, setLaptopMissionScreen, activateLaptopWindow, closeLaptopWindow, boundedWindowPosition, positionLaptopWindow, usesMobileClientFlow, missionEntryScreen, openClientMail, openNotification, setMissionScreen, revealConversation, prepareConversation, renderHistory, updateHintButtons, requestHint, presentResult, renderMission, advanceMission, bindEvents };

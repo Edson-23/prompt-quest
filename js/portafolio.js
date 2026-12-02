@@ -1,3 +1,4 @@
+import { createReferenceTable } from './respuestas.js';
 import { CONTENT } from './contenido.js';
 
 export function recordWork(game, prompt, evaluation) {
@@ -5,6 +6,7 @@ export function recordWork(game, prompt, evaluation) {
   if (!evaluation.passed) return;
   state.portfolio.set(mission.id, {
     title:mission.title, client:mission.client, prompt, response:mission.reference,
+    ...(mission.referenceFormat ? {referenceFormat:mission.referenceFormat} : {}),
     total:evaluation.results.length, count:evaluation.results.filter(result => result.passed).length
   });
 }
@@ -30,8 +32,9 @@ export function createPortfolioController(game, { document, onReturn }) {
       for (const [label, text] of [[ui.yourPrompt, work.prompt], [ui.fixedResponse, work.response]]) {
         const heading = document.createElement('h3');
         heading.textContent = label;
-        const content = document.createElement('pre');
-        content.textContent = text;
+        const tabular = label === ui.fixedResponse && work.referenceFormat === 'table';
+        const content = tabular ? createReferenceTable(document, text, work.title) : document.createElement('pre');
+        if (!tabular) content.textContent = text;
         item.append(heading, content);
       }
       items.push(item);

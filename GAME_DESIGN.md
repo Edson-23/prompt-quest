@@ -88,11 +88,15 @@ El mapa tiene tres niveles y tres misiones por nivel:
 | 2 · Contexto | 2.1 · Correos de una tienda de ropa | Contenido anterior conservado; alias `correos-tienda` | rol, contexto, restricciones |
 | 2 · Contexto | 2.2 · Política de devoluciones | Implementada, cinco criterios | contexto, restricciones, objetivo |
 | 2 · Contexto | 2.3 · Caso de soporte técnico | Implementada, cinco criterios | contexto, restricciones, objetivo, formato |
-| 3 · Formato | 3.1, 3.2 y 3.3 · Próximamente | Sin encargo; entradas bloqueadas | Por definir |
+| 3 · Formato | 3.1 · Tabla comparativa | Implementada, cuatro criterios | objetivo, formato |
+| 3 · Formato | 3.2 · Acta de reunión | Implementada, cuatro criterios | contexto, objetivo, formato |
+| 3 · Formato | 3.3 · Resumen para examen | Implementada, seis criterios; examen de bases de datos | contexto, objetivo, formato, ejemplo |
 
 Los textos, pistas, referencias y expresiones exactos de 1.2 y 1.3 se conservan en [MISIONES_NIVEL_1.txt](docs/specs/MISIONES_NIVEL_1.txt). Contexto y restricciones son opcionales en ambas. Los contadores y el portafolio muestran el total de criterios de cada misión. Todas las palabras de detección del documento se reconocen con la normalización del motor existente.
 
 El nivel 2 se detalla en [MISIONES_NIVEL_2.txt](docs/specs/MISIONES_NIVEL_2.txt). La misión 2.1 conserva íntegros sus textos y sus obligatorios. 2.2 y 2.3 incluyen definiciones por criterio y cinco criterios visibles; rol es opcional en ambas, formato también en 2.2. En el respaldo, Contexto requiere los datos concretos del caso y señala los que faltan. En 2.2 se comprueban los tres plazos y el error del sistema; en 2.3, el síntoma, los otros equipos, el estado de la impresora y ambos accesos disponibles. Se aceptan variantes con normalización de acentos y varias expresiones. Los demás criterios mantienen detección por palabras.
+
+El nivel 3 se detalla en [MISIONES_NIVEL_3.txt](docs/specs/MISIONES_NIVEL_3.txt). Las misiones conservan identificadores 3.1, 3.2 y 3.3. Restricciones es opcional en 3.2 y 3.3. En 3.3 es obligatorio incluir o pedir explícitamente un ejemplo concreto de cómo debe verse una sección; si falta, el comentario mostrado es «Falta un ejemplo de cómo debe verse una sección». La tabla comparativa fija se presenta como tabla semántica dentro de una región con scroll horizontal propio y foco de teclado, también en el portafolio. Su texto original se conserva en el objeto de contenido.
 
 Cada misión tiene:
 - Encargo del cliente (texto corto).
@@ -115,7 +119,7 @@ Niveles por habilidad, en este orden:
 5. Skills
 6. Flujos de trabajo
 
-Las misiones se desbloquean en orden dentro de cada nivel. La 1.2 requiere completar 1.1 y la 1.3 requiere completar 1.2. Un nivel se desbloquea únicamente cuando se completan las tres misiones del anterior: aprobar solo 1.1 y 1.2 no habilita Contexto. Las entradas sin contenido no se pueden abrir, aunque su nivel ya esté desbloqueado. 2.2 requiere aprobar 2.1 y 2.3 requiere aprobar 2.2; Formato permanece bloqueado hasta completar las tres de Contexto. Después se habilita el nivel, pero sus tres entradas siguen como «Próximamente», sin encargo ni posibilidad de abrirlas. El contenido anterior del resumen para examen ya no forma parte del catálogo jugable; se conserva en el historial de Git y su alias en el servidor por compatibilidad.
+Las misiones se desbloquean en orden dentro de cada nivel. La 1.2 requiere completar 1.1 y la 1.3 requiere completar 1.2. Un nivel se desbloquea únicamente cuando se completan las tres misiones del anterior: aprobar solo 1.1 y 1.2 no habilita Contexto. Las entradas sin contenido no se pueden abrir, aunque su nivel ya esté desbloqueado. 2.2 requiere aprobar 2.1 y 2.3 requiere aprobar 2.2; Formato permanece bloqueado hasta completar las tres de Contexto. Después se habilita 3.1; completar 3.1 abre 3.2 y completar 3.2 abre 3.3. El nuevo resumen de 3.3 corresponde al examen de bases de datos. El antiguo examen de historia se conserva solo mediante su alias `resumen-examen` en el servidor por compatibilidad.
 
 El mapa se abre desde «Mi portafolio → Mapa de niveles» y al continuar después de completar un nivel. Muestra numeración, nombre, progreso de tres misiones y estados Disponible, Completada o Bloqueado con candado y motivo visible. Las acciones bloqueadas anuncian su estado y no se activan con ratón ni teclado. Se puede retomar la misión actual sin perder el borrador, o volver a una misión completada. La cabecera muestra, por ejemplo, «Nivel 1 · Misión 1.2 de 3». La graduación completa queda reservada para terminar las nueve misiones; no se muestra prematuramente al completar Claridad.
 
@@ -151,7 +155,7 @@ Estructura de archivos del proyecto:
 prompt-quest/
 ├── index.html              (estructura de pantallas)
 ├── styles/                 (base.css, historia.css, misiones.css, escritorio.css)
-├── js/                     (contenido.js, evaluacion.js, historia.js, misiones.js, mapa.js, portafolio.js, app.js)
+├── js/                     (contenido.js, evaluacion.js, historia.js, misiones.js, mapa.js, portafolio.js, respuestas.js, app.js)
 ├── assets/                 (solo los tres PNG optimizados de Epson_IA)
 ├── src/index.js            (Worker: evaluación y acceso a ASSETS)
 ├── tests/                  (node:test, sin claves ni llamadas reales)
@@ -169,10 +173,10 @@ prompt-quest/
 
 ## 12. Alcance del MVP
 
-Estado de la implementación: Claridad y Contexto contienen tres misiones completas cada uno con progresión en memoria, pistas, Gemini y respaldo. El mapa contiene nueve espacios; Formato permanece como tres entradas «Próximamente», sin encargo.
+Estado de la implementación: Claridad, Contexto y Formato contienen tres misiones completas cada uno con progresión en memoria, pistas, Gemini y respaldo. Al aprobar la novena se abre automáticamente la graduación con las nueve piezas del portafolio; volver a los encargos permite consultar el último resultado y reabrir el cierre.
 
 Incluye:
-- Tres misiones de Claridad, tres de Contexto y un mapa de tres niveles con tres espacios cada uno.
+- Nueve misiones, tres por nivel, con un mapa de Claridad, Contexto y Formato.
 - Evaluación simulada con criterios propios de cada misión.
 - Pistas y retroalimentación.
 - Respuestas simuladas de referencia.
@@ -182,7 +186,6 @@ No incluye:
 - Módulo de agent skills.
 - Cuentas de usuario o guardado permanente.
 - Otros estilos de interfaz; se conserva la terminal con el personaje en pixel art.
-- Contenido jugable para 3.1, 3.2 y 3.3.
 
 ## 13. Evaluación con IA real y respaldo
 
