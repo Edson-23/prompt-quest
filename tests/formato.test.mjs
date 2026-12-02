@@ -5,11 +5,11 @@ import { CONTENT, getMissionCriteria } from '../js/contenido.js';
 import { evaluatePrompt, createEvaluator } from '../js/evaluacion.js';
 import { createGame } from '../js/app.js';
 import { prompts } from './helpers/prompts.mjs';
-const source=(await readFile(new URL('../docs/specs/MISIONES_NIVEL_3.txt',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
+const source=(await readFile(new URL('../docs/CONTENT.md',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
 for(const item of CONTENT.es.missions.filter(m=>m.level===3)) {
  test(`${item.id}: contenido y criterios exactos del documento`,()=>{
-  const section=source.split('MISIÓN '+item.id+' · ')[1].split('MISIÓN ')[0];
-  assert.ok(section.includes('"'+item.brief+'"'));
+  const section=source.split('## Misión '+item.id+' · ')[1].split('\n## Misión ')[0];
+  assert.ok(section.includes(item.brief));
   assert.ok(section.includes(item.reference));
   assert.ok(section.includes('Criterios obligatorios: '+item.required.join(', ')+'.'));
   assert.ok(section.includes('Criterios opcionales: '+item.optional.join(', ')+'.'));

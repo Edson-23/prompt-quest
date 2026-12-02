@@ -1,6 +1,6 @@
 # Prompt Quest: documento de diseño (MVP)
 
-Este archivo es la única fuente de verdad del diseño y la mecánica. Los detalles de `docs/specs/` lo complementan sin reemplazarlo; las notas de `docs/review/` son evidencia histórica y no requisitos vigentes.
+Este archivo define el diseño y la mecánica. [CONTENT.md](CONTENT.md) transcribe el contenido de las nueve misiones desde el código y [VISUAL.md](VISUAL.md) reúne personaje, pantallas, animaciones y flujos. Estado de referencia de esta consolidación: `5def030`; no cambia el comportamiento del juego.
 
 ## 1. Resumen
 
@@ -28,18 +28,7 @@ Al terminar el juego, el jugador debe poder:
 
 **Idioma:** el juego se desarrolla primero completo en español. Una vez terminado y probado, se traduce al inglés. Todos los textos (encargos, pistas, criterios, retroalimentación y respuestas de referencia) se guardan separados del código para facilitar la traducción. Además, cada criterio de evaluación tiene su propia lista de palabras clave en cada idioma. Al final, el jugador podrá cambiar de idioma desde la cabecera.
 
-**Estilo visual:** estilo terminal. Elegido por ser fácil de construir y tener personalidad.
-
-Estilo terminal: fondo oscuro tipo consola, tipografía monoespaciada, colores sobrios y marcas de ✓ y ✗ para los criterios. Se mantiene simple para que sea fácil de construir y legible en pantallas pequeñas.
-
-Paleta sugerida (modo oscuro):
-- Fondo: `#0d1117`
-- Bordes: `#30363d`
-- Texto: `#c9d1d9`
-- Éxito: `#7ee787`
-- Error: `#f85149`
-- Pistas y avisos: `#e3b341`
-- Títulos y cliente: `#79c0ff`
+**Estilo visual:** terminal oscuro con tipografía monoespaciada. La paleta y las reglas de presentación se mantienen en [VISUAL.md](VISUAL.md#identidad-visual), sin una segunda especificación de pantallas en este archivo.
 
 ## 5. Mecánica principal
 
@@ -74,35 +63,11 @@ Limitaciones que debemos aceptar y comunicar al jugador:
 
 ## 7. Misiones del MVP
 
-Una misión es un encargo de un cliente que el jugador resuelve escribiendo un prompt. Cada misión practica una habilidad concreta. Por ejemplo, la misión de claridad pide dar un rol y un objetivo, y la de contexto pide explicar quién es el cliente. Al completar una misión se desbloquea la respuesta de referencia y se avanza a la siguiente. Un nivel es un grupo de misiones que enseñan la misma habilidad.
+Una misión es un encargo de un cliente que el jugador resuelve escribiendo un prompt. Al cumplir los criterios obligatorios, se desbloquean una referencia fija y la siguiente misión. Un nivel agrupa misiones que practican la misma habilidad.
 
-Ejemplo de la primera misión: el restaurante "La Esquina" pide un menú de 7 días sin gluten con platos baratos. Un prompt como "Dame un menú de comida" no pasa, porque no define rol ni formato. Un prompt como "Actúa como chef de un restaurante pequeño. Crea un menú de 7 días con platos económicos y sin gluten. Preséntalo en una tabla" sí pasa.
+El catálogo contiene nueve misiones: Claridad (1.1–1.3), Contexto (2.1–2.3) y Formato (3.1–3.3). La primera conserva el ID técnico `menu-semanal`; las demás usan identificadores numéricos estables. Cada una declara encargo, criterios obligatorios y opcionales, tres pistas, respuesta de referencia y patrones o palabras de detección.
 
-El mapa tiene tres niveles y tres misiones por nivel:
-
-| Nivel | Misión | Estado del contenido | Obligatorios |
-| --- | --- | --- | --- |
-| 1 · Claridad | 1.1 · Menú semanal | Conservada sin cambios; ID técnico `menu-semanal` | rol, objetivo, formato |
-| 1 · Claridad | 1.2 · Resumen para el gerente | Implementada, cinco criterios | rol, objetivo, formato |
-| 1 · Claridad | 1.3 · Explicar un error a otro equipo | Implementada, seis criterios | rol, audiencia, objetivo, formato |
-| 2 · Contexto | 2.1 · Correos de una tienda de ropa | Contenido anterior conservado; alias `correos-tienda` | rol, contexto, restricciones |
-| 2 · Contexto | 2.2 · Política de devoluciones | Implementada, cinco criterios | contexto, restricciones, objetivo |
-| 2 · Contexto | 2.3 · Caso de soporte técnico | Implementada, cinco criterios | contexto, restricciones, objetivo, formato |
-| 3 · Formato | 3.1 · Tabla comparativa | Implementada, cuatro criterios | objetivo, formato |
-| 3 · Formato | 3.2 · Acta de reunión | Implementada, cuatro criterios | contexto, objetivo, formato |
-| 3 · Formato | 3.3 · Resumen para examen | Implementada, seis criterios; examen de bases de datos | contexto, objetivo, formato, ejemplo |
-
-Los textos, pistas, referencias y expresiones exactos de 1.2 y 1.3 se conservan en [MISIONES_NIVEL_1.txt](docs/specs/MISIONES_NIVEL_1.txt). Contexto y restricciones son opcionales en ambas. Los contadores y el portafolio muestran el total de criterios de cada misión. Todas las palabras de detección del documento se reconocen con la normalización del motor existente.
-
-El nivel 2 se detalla en [MISIONES_NIVEL_2.txt](docs/specs/MISIONES_NIVEL_2.txt). La misión 2.1 conserva íntegros sus textos y sus obligatorios. 2.2 y 2.3 incluyen definiciones por criterio y cinco criterios visibles; rol es opcional en ambas, formato también en 2.2. En el respaldo, Contexto requiere los datos concretos del caso y señala los que faltan. En 2.2 se comprueban los tres plazos y el error del sistema; en 2.3, el síntoma, los otros equipos, el estado de la impresora y ambos accesos disponibles. Se aceptan variantes con normalización de acentos y varias expresiones. Los demás criterios mantienen detección por palabras.
-
-El nivel 3 se detalla en [MISIONES_NIVEL_3.txt](docs/specs/MISIONES_NIVEL_3.txt). Las misiones conservan identificadores 3.1, 3.2 y 3.3. Restricciones es opcional en 3.2 y 3.3. En 3.3 es obligatorio incluir o pedir explícitamente un ejemplo concreto de cómo debe verse una sección; si falta, el comentario mostrado es «Falta un ejemplo de cómo debe verse una sección». La tabla comparativa fija se presenta como tabla semántica dentro de una región con scroll horizontal propio y foco de teclado, también en el portafolio. Su texto original se conserva en el objeto de contenido.
-
-Cada misión tiene:
-- Encargo del cliente (texto corto).
-- Criterios obligatorios y opcionales.
-- Respuesta simulada de referencia.
-- Pistas en tres niveles, de la más general a la más específica.
+Consultar [CONTENT.md](CONTENT.md) para los textos y criterios concretos, sin duplicarlos aquí. La transcripción se verifica contra `CONTENT.es` y `getMissionCriteria` de `js/contenido.js`. `js/respuestas.js` solo presenta como tabla la comparación fija, sin generar una respuesta distinta.
 
 ## 8. Módulo de agent skills (fuera del MVP)
 
@@ -123,21 +88,11 @@ Las misiones se desbloquean en orden dentro de cada nivel. La 1.2 requiere compl
 
 El mapa se abre desde «Mi portafolio → Mapa de niveles» y al continuar después de completar un nivel. Muestra numeración, nombre, progreso de tres misiones y estados Disponible, Completada o Bloqueado con candado y motivo visible. Las acciones bloqueadas anuncian su estado y no se activan con ratón ni teclado. Se puede retomar la misión actual sin perder el borrador, o volver a una misión completada. La cabecera muestra, por ejemplo, «Nivel 1 · Misión 1.2 de 3». La graduación completa queda reservada para terminar las nueve misiones; no se muestra prematuramente al completar Claridad.
 
-## 10. Pantallas del MVP
+## 10. Pantallas y flujo
 
-La misión se presenta como herramientas de una computadora. El orden es secuencial tanto en celular como en laptop; ninguna ventana se abre antes de su paso.
+Las pantallas, el personaje, las animaciones y el recorrido de misión se definen en [VISUAL.md](VISUAL.md). La presentación usa herramientas de una computadora y es secuencial en celular y laptop: leer el correo y el encargo precede a abrir la terminal. Editor y resultados son estados distintos de esa terminal.
 
-**Celular (menos de 768 px):** la misión 1 sigue notificación → bandeja → ficha del cliente «LE» → encargo → terminal. La notificación baja en 400 ms y, al tocarla, sale en 180 ms y abre la bandeja. El correo del restaurante se resalta en azul y la nota de Epson_IA es de solo lectura. La ficha abre el encargo aprobado: «Necesitamos un menú de 7 días con platos económicos y sin gluten, organizado para consultarlo cada día». Epson_IA añade «Cuando estés listo, abre la terminal». El único botón dentro del encargo es «Iniciar prompt». Las misiones 2 y 3 conservan su entrada por bandeja y conversación. Se muestra una etapa a la vez, sin scroll de página; el contenido largo tiene scroll interno.
-
-**Laptop (desde 768 px):** escritorio oscuro y barra inferior de 28 px con misión, accesos a las ventanas abiertas y «Mi portafolio». Primero aparece la notificación arriba a la derecha, sin ventanas abiertas. Al tocarla se abre Correo centrado; tocar el restaurante sustituye la lista por el encargo en esa misma ventana. «Iniciar prompt» abre la terminal encima del correo, que permanece detrás con opacidad 0.5. Solo una ventana está activa; los accesos inferiores o el clic en una ventana la traen al frente. La X de la terminal recupera el correo en el mismo punto. Cerrar todas las ventanas devuelve la notificación solo si la misión está pendiente; si ya se completó, permite continuar. Las ventanas tienen ancho máximo de 60 %, alto mínimo de 300 px y cierre de al menos 24 px. Se arrastran por la barra de título sin salir del escritorio; también se pueden mover con flechas del teclado. Aparecen con escala de 0.96 a 1 en 200 ms.
-
-**Terminal y resultados:** textarea real de unas seis líneas, texto de al menos 16 px, contador de 1500 caracteres y botón Ejecutar fuera del scroll. Mientras evalúa se muestra «$ evaluando…» sin bloquear toda la pantalla. El resultado sustituye al editor dentro de la misma terminal: prompt enviado, «$ resultados», resumen amarillo, los criterios de la misión con ✓ verde o ✗ rojo y retroalimentación de los faltantes. «Volver a intentar» recupera el texto; el historial conserva los prompts anteriores solo en memoria. «Pedir pista» está disponible únicamente en los resultados, con tres niveles por misión. Ya no se usa la hoja inferior, un panel separado de resultados ni las columnas simultáneas.
-
-Los mensajes del cliente y Epson_IA usan burbujas. El segundo mensaje aparece tras 600 ms y se puede revelar inmediatamente tocando la conversación o pulsando Enter/Espacio. El avance nunca espera la animación. Todas las animaciones respetan `prefers-reduced-motion`. Las acciones móviles tienen al menos 44 px y el área de juego usa 100dvh. No hay desbordamiento horizontal.
-
-Al completar una misión aparece Continuar; tras la última abre la graduación y el portafolio final. La evaluación y los datos de las misiones permanecen según las secciones 6, 7 y 13.
-
-Detalles consolidados: [flujo de misión](docs/specs/MISION_FLUJO.txt) y [ventanas de laptop](docs/specs/LAPTOP_FLUJO.txt).
+La presentación de resultados no altera la aprobación, los datos de las misiones ni el respaldo descritos en las secciones 6, 7 y 13. La graduación se abre al aprobar la novena misión y permite revisar el portafolio final.
 
 ## 11. Tecnología
 
@@ -160,15 +115,15 @@ prompt-quest/
 ├── src/index.js            (Worker: evaluación y acceso a ASSETS)
 ├── tests/                  (node:test, sin claves ni llamadas reales)
 ├── docs/
-│   ├── specs/              (ONBOARDING.txt, MISION_FLUJO.txt, LAPTOP_FLUJO.txt)
-│   └── review/             (notas históricas de revisión)
+│   ├── GAME_DESIGN.md      (diseño, mecánica y arquitectura)
+│   ├── CONTENT.md          (catálogo exacto de las nueve misiones)
+│   └── VISUAL.md           (personaje, pantallas y flujos)
 ├── package.json            (npm test, npm run dev, npm run deploy)
 ├── package-lock.json       (instalación reproducible con npm ci)
 ├── wrangler.jsonc
 ├── .assetsignore           (solo HTML, CSS, módulos del cliente y tres PNG públicos)
 ├── .gitignore
-├── README.md
-└── GAME_DESIGN.md          (única fuente de verdad)
+└── README.md
 ```
 
 ## 12. Alcance del MVP
@@ -241,17 +196,10 @@ La entrada sigue portada → bienvenida de Epson_IA → encargos. Epson_IA es el
 Una barra representa la reputación mediante misiones completadas. El portafolio conserva en memoria el último prompt aprobado por misión y su respuesta de referencia fija; los intentos fallidos no lo modifican. Al finalizar cada nivel se vuelve al mapa con el siguiente nivel desbloqueado; la graduación final requiere las nueve misiones. No se añaden cuentas, almacenamiento persistente ni cambios en la evaluación.
 
 
-## 17. Bienvenida, personaje y documentación de apoyo
+## 17. Documentación y mantenimiento
 
-Epson_IA es quien da la bienvenida; los clientes son personajes distintos y conservan su voz. Portada y bienvenida preceden al editor. La portada tiene una sola acción y la bienvenida avanza por tres mensajes con Atrás/Siguiente; el último inicia la prueba. No hay cuentas ni sonido automático.
+- [CONTENT.md](CONTENT.md): contenido y detección de las nueve misiones, verificados contra el código del estado de referencia.
+- [VISUAL.md](VISUAL.md): personaje, recursos, animaciones, pantallas y flujos de celular y laptop, consolidados en una sola versión.
+- [README.md](../README.md): descripción, arranque y enlaces de lectura.
 
-Los tres cuadros de Epson_IA mantienen estilo, encuadre, fondo y chaleco con «Epson_IA»: saludo, mano abajo (reposo) y ojos cerrados (parpadeo). Los PNG web miden 480 × 268 px. Se precargan desde la portada; cada mensaje inicia un saludo de 800 ms, seguido de reposo. El parpadeo dura 150 ms cada 3–5 segundos. Los mensajes avanzan sin esperar la animación. Con movimiento reducido se mantiene el reposo; una imagen fallida también usa reposo, con copia de emergencia incluida en el módulo de historia. Al ocultar la pestaña o terminar la bienvenida se detienen los cambios automáticos. Los originales se conservan solo en la carpeta local `../prompt-quest-originales/`, fuera de Git y del despliegue.
-
-Documentación subordinada, una versión por tema:
-
-- [ONBOARDING.txt](docs/specs/ONBOARDING.txt): presentación, incentivos y registro de imágenes/animación, fusionado con EPSON_ANIMATION.md.
-- [MISION_FLUJO.txt](docs/specs/MISION_FLUJO.txt): recorrido de misión y registro consolidado de MISSION_COMPUTER_FLOW.md y MOBILE_NOTIFICATION_FLOW.md. Su antigua sección 8 se reemplazó por el flujo secuencial laptop descrito en la sección 10 de este documento.
-- [LAPTOP_FLUJO.txt](docs/specs/LAPTOP_FLUJO.txt): detalle de ventanas secuenciales desde 768 px.
-- [Revisión de misiones](docs/review/MISSIONS_REVIEW.md), [revisión móvil](docs/review/MOBILE_REVIEW.md) y [revisión de presentación](docs/review/ONBOARDING_REVIEW.md): evidencia histórica. Sus cantidades de pruebas, hojas de resultados o composiciones anteriores no definen el estado actual.
-
-Los textos exactos actualmente visibles permanecen en `CONTENT.es` dentro de `js/contenido.js`. Esta reorganización no modifica el juego, la evaluación ni el servidor.
+Las especificaciones y revisiones anteriores se conservan en el historial de Git de `5def030`, no como fuentes activas paralelas. Las pruebas que antes leían los documentos de nivel comparan ahora [CONTENT.md](CONTENT.md) con los módulos reales. Los textos ejecutados permanecen en `CONTENT.es`; el servidor sigue usando su catálogo de confianza. Esta reorganización no modifica código del juego, evaluación ni configuración de publicación.

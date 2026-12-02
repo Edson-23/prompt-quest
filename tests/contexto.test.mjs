@@ -7,7 +7,7 @@ import { CONTENT, getMissionCriteria } from '../js/contenido.js';
 import { evaluatePrompt, createEvaluator } from '../js/evaluacion.js';
 
 const mission = id => CONTENT.es.missions.find(item=>item.id===id);
-const source = (await readFile(new URL('../docs/specs/MISIONES_NIVEL_2.txt',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
+const source = (await readFile(new URL('../docs/CONTENT.md',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
 
 test('Claridad y la misión 2.1 conservan todos sus textos y reglas anteriores',()=>{
  const hashes=['d5b2c9dd1a6b02d7ad9e601a5a7032d2c58e391c3b5f7a0df1bcd4c1c08ba297','b7acce3191bdfa0cb2e788e8de4ac14f27df30dd246a4d588da5541dc60d57d2','073936aed0d5016723e94981b791c047aaaa1bb6e8214f985bd344cc1bc3a196','fc0b48194837c8b05cb90520dfeb8e221c35b1c47ba99700b9ddacbe5e862d63'];
@@ -19,9 +19,9 @@ test('Claridad y la misión 2.1 conservan todos sus textos y reglas anteriores',
 });
 
 for(const id of ['2.2','2.3']) test(`${id}: encargo, definiciones, pistas, referencia y detección exactos del documento`,()=>{
- const item=mission(id), section=source.split('MISIÓN '+id+' · ')[1].split('MISIÓN ')[0];
- assert.ok(section.includes('"'+item.brief+'"'));
- assert.ok(section.includes('"'+item.reference+'"'));
+ const item=mission(id), section=source.split('## Misión '+id+' · ')[1].split('\n## Misión ')[0];
+ assert.ok(section.includes(item.brief));
+ assert.ok(section.includes(item.reference));
  assert.equal(item.hints.length,3);
  for(const hint of item.hints) assert.ok(section.includes(hint));
  for(const [criterion,definition] of Object.entries(item.definitions)) {
