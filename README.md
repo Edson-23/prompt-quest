@@ -1,30 +1,93 @@
 # Prompt Quest
 
-Juego web en español para aprender prompting mediante nueve encargos, agrupados en Claridad, Contexto y Formato. Incluye pistas, evaluación con Gemini con respaldo por reglas y un portafolio final. El progreso vive solo en memoria y se pierde al recargar; no hay cuentas.
+Juego web en español para aprender prompting con nueve misiones de Claridad, Contexto y Formato.
 
 [Jugar Prompt Quest](https://prompt-quest.edson-rivera.workers.dev/)
 
-## Cómo probarlo
+## Cómo probarlo localmente
 
-Requiere Node.js 22 o posterior. Desde la carpeta del repositorio:
+Requiere **Node.js 22 o posterior** y npm. Desde la raíz del repositorio:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abre la dirección HTTP que muestre Wrangler. No abras `index.html` con doble clic: el juego usa módulos JavaScript. Sin configuración local de Gemini funciona el respaldo simulado. Para ejecutar las pruebas:
+Abre la dirección HTTP que muestre Wrangler. No abras `index.html` con doble clic:
+el juego usa módulos JavaScript y necesita un servidor HTTP.
+Sin configuración local de Gemini, la evaluación funciona con el respaldo simulado.
+
+Ejecuta las pruebas automatizadas en otra terminal:
 
 ```sh
 npm test
 ```
 
-No guardes ni subas claves al repositorio. La configuración de Gemini y los límites existentes se explican en el documento de diseño; esta reorganización no los modifica.
+El progreso vive solo en memoria y se pierde al recargar; no hay cuentas.
 
 ## Qué archivo leer
 
-- [Diseño y mecánica](docs/GAME_DESIGN.md): concepto, progresión, evaluación, arquitectura y publicación.
-- [Contenido](docs/CONTENT.md): encargos, criterios, pistas, referencias y detección de las nueve misiones.
-- [Visual](docs/VISUAL.md): Epson_IA, animaciones, pantallas y flujos de celular y laptop.
+- [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md): diseño, mecánica, criterios y arquitectura.
+- [docs/CONTENT.md](docs/CONTENT.md): contenido de las nueve misiones.
+- [docs/VISUAL.md](docs/VISUAL.md): personaje, animaciones, pantallas y flujos.
+- [docs/QA.md](docs/QA.md): prueba rápida, regresión y comprobaciones de publicación.
 
-Los tres documentos describen el estado de referencia `5def030`. El juego sigue leyendo sus módulos de `js/` y `styles/`, no los documentos. `docs/`, `tests/`, `src/` y `.agents/` permanecen fuera de los assets públicos.
+## Estructura del repositorio
+
+- [index.html](index.html): estructura de las pantallas y carga de módulos y estilos.
+- [styles/](styles/): estilos base, historia, misiones y escritorio.
+- [js/](js/): textos, evaluación, controladores y arranque del juego.
+- [assets/](assets/): tres imágenes optimizadas de Epson_IA.
+- [src/](src/): Worker del servidor; no se sirve como archivo público.
+- [tests/](tests/): pruebas con `node:test`, sin claves ni consumo real de Gemini.
+- [docs/](docs/): diseño, contenido, visual y guía de pruebas.
+- [wrangler.jsonc](wrangler.jsonc): configuración del Worker y sus assets estáticos.
+- [.assetsignore](.assetsignore): lista cerrada de archivos que se publican.
+
+## Despliegue en Cloudflare
+
+Usa como directorio raíz el del repositorio y deja vacío el comando de compilación.
+El comando de despliegue es **`npm run deploy`**.
+El nombre del Worker debe coincidir con `name` en `wrangler.jsonc`: **`prompt-quest`**.
+Sustituye cualquier comando anterior que suba únicamente assets por `npm run deploy`.
+El proyecto utiliza un Worker con assets estáticos; `index.html` permanece en la raíz.
+
+## Configuración de Gemini
+
+En **Workers & Pages → prompt-quest → Settings → Variables and Secrets**, configura:
+
+- `GEMINI_API_KEY`: tipo **Secret**.
+- `GEMINI_MODEL`: tipo **texto**, con el identificador exacto del modelo compatible.
+
+Como alternativa para cargar la clave por CLI:
+
+```sh
+npx wrangler@4 secret put GEMINI_API_KEY
+```
+
+Introduce la clave únicamente en la solicitud interactiva, nunca como argumento.
+Para pruebas locales, guarda `GEMINI_API_KEY` y `GEMINI_MODEL` en `.dev.vars`,
+un archivo ignorado junto a `wrangler.jsonc`; nunca lo agregues al repositorio.
+No pongas claves en el código ni en la configuración versionada.
+
+## Límites y uso
+
+El Worker limita aproximadamente a **5 solicitudes por minuto por IP en cada ubicación**
+de Cloudflare; una red compartida comparte ese límite. No es una cuota global estricta.
+La página también limita los intentos de IA y conserva hasta **50 evaluaciones exitosas**
+en memoria, por prompt exacto y misión. La caché desaparece al recargar.
+Si se alcanza el límite o la cuota del modelo, el juego usa la evaluación simulada.
+
+## Privacidad
+
+Con la evaluación real activa, los prompts se envían a **Google**.
+No escribas datos personales en los prompts. Antes de compartir el juego,
+revisa las condiciones vigentes del modelo y del plan que utilices.
+
+## Documentación oficial consultada
+
+- [Assets, bindings y .assetsignore](https://developers.cloudflare.com/workers/static-assets/binding/)
+- [Rutas y ejecución del Worker](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
+- [Secretos](https://developers.cloudflare.com/workers/configuration/secrets/)
+- [Rate Limiting API](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+- [Salida estructurada de Gemini](https://ai.google.dev/gemini-api/docs/structured-output)
